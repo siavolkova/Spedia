@@ -76,7 +76,10 @@ export default function App() {
             </section>
           ))}
         </nav>
-        <button className="restart" onClick={() => jump(START)}>Start over</button>
+        <div className="foot">
+          <button className="restart" onClick={() => jump(START)}>Start over</button>
+          <a className="restart" href="https://volkova.website/spedia.html">Read the case</a>
+        </div>
       </aside>
       <main className="stage">
         <button className="menu-btn" aria-label="Scenarios" onClick={() => setMenu((m) => !m)}>

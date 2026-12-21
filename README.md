@@ -2,6 +2,8 @@
 
 Clickable prototype of the Spedia redesign: a K12 learning app for school students in Kuwait, with an Arabic (right-to-left) layout shown in English.
 
+Live: https://volkova.website/spedia-prototype/ · Case study: https://volkova.website/spedia.html
+
 Scenarios: sign-up and onboarding, purchase through a parent, home, course page, quiz, achievements, Live and account.
 
 ## Run

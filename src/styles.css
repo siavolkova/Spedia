@@ -16,7 +16,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .side li button { display: block; width: 100%; text-align: left; padding: 6px 12px; border-radius: 8px; font-size: 14px; color: #8A9AA2; }
 .side li button:hover { color: #E6ECEF; }
 .side li button.on { color: #18BDBD; background: rgba(24, 189, 189, .08); }
-.restart { margin-top: auto; align-self: flex-start; padding: 10px 16px; border: 1px solid #2A353E; border-radius: 10px; font-size: 14px; }
+.foot { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.restart { color: #E6ECEF; text-decoration: none; padding: 10px 16px; border: 1px solid #2A353E; border-radius: 10px; font-size: 14px; }
 .restart:hover { border-color: #18BDBD; }
 
 .stage { flex: 1; display: grid; place-items: center; position: relative; overflow: hidden;
