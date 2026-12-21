@@ -4,6 +4,12 @@ import type { SVGProps } from 'react'
 const PATHS = {
   back: <path d="M9 5l7 7-7 7" />,
   down: <path d="M5 9l7 6.5L19 9" />,
+  up: <path d="M5 15.5L12 9l7 6.5" />,
+  forward: <path d="M15 5l-7 7 7 7" />,
+  play: <path d="M8.5 5.5v13l10-6.5z" fill="currentColor" />,
+  flag: <path d="M6 21V4M6 4.5h11.5l-2.5 4 2.5 4H6" />,
+  video: (<><rect x="3" y="5" width="13" height="14" rx="4" /><path d="M16 11l3.3-2.5c.7-.5 1.7 0 1.7.8v5.4c0 .8-1 1.3-1.7.8L16 13M7.5 12h4" /></>),
+  question: (<><circle cx="12" cy="12" r="9" /><path d="M9.6 9.8a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.1.8-1.1 1.6M12 16.6h.01" /></>),
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   plus: <path d="M12 5v14M5 12h14" />,
   user: (<><circle cx="12" cy="7.5" r="4" /><path d="M7 14.5h10a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6z" /></>),

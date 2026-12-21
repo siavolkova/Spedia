@@ -9,7 +9,7 @@ const preview: Preview = {
     layout: 'centered',
     controls: { expanded: true },
     docs: { theme: themes.dark, canvas: { sourceState: 'hidden' } },
-    options: { storySort: { order: ['Overview', 'Foundations', 'Buttons', 'Inputs', 'Selection', 'Navigation'] } },
+    options: { storySort: { order: ['Overview', 'Foundations', 'Buttons', 'Inputs', 'Selection', 'Navigation', 'Course'] } },
   },
   initialGlobals: { backgrounds: { value: 'bg' } },
   // Components are laid out right to left, as in the Arabic app
