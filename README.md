@@ -10,16 +10,17 @@ Scenarios: sign-up and onboarding, purchase through a parent, home, course page,
 
 ```
 npm install
-npm run dev
+npm run dev          # prototype
+npm run storybook    # design system
 ```
 
-`npm run build` writes a static site to `dist/`.
+`npm run build` writes the site to `dist/`, `npm run build-storybook` adds the design system to `dist/storybook/`.
 
 ## How it is made
 
-- `design/boards/` holds the screens as they are drawn on the design canvas (absolute layout, 390 px wide).
-- `tools/gen.py` turns them into React components in `src/screens/` and marks what can be tapped. The tap rules are the `NAV`, `BACK` and `CLOSE` tables at the top of the script. After a change to a board or a rule, run `npm run gen`.
-- `src/flows.js` lists the scenarios of the side menu and picks screens that depend on what the student bought (guest, nothing bought, waiting for the parent, paid).
-- `src/Phone.jsx` fits the 390 × 844 screen into the window and keeps the status bar and the bottom bar in place while a tall screen scrolls.
+- `src/ds/` is the design system: tokens in `src/styles.css` (`@theme`), components in TypeScript, laid out right to left with logical properties. Stories are in `src/stories/`.
+- `src/screens/` holds screens built from those components (sign-up and onboarding, the course page).
+- The other screens still come from the design canvas: `design/boards/` is a snapshot, `tools/gen.py` turns it into `src/generated/`. They are replaced block by block.
+- `src/proto/` is the page around the phone: scenarios, navigation and purchase state (guest, nothing bought, waiting for the parent, paid).
 
 Prices, names and numbers on the screens are sample data.

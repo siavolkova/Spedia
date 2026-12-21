@@ -7,9 +7,9 @@ const H = 844
 // Fits the 390 × 844 screen into the window: framed on a desktop, edge to edge on a phone.
 function useScale() {
   const get = () => {
-    const small = innerWidth < 720
+    const small = innerWidth < 768
     if (small) return { small, scale: innerWidth / W, height: innerHeight / (innerWidth / W) }
-    return { small, scale: Math.min(1, (innerHeight - 64) / (H + 24)), height: H }
+    return { small, scale: Math.min(1, (innerHeight - 112) / (H + 24)), height: H }
   }
   const [s, setS] = useState(get)
   useEffect(() => {
@@ -56,7 +56,7 @@ export default function Phone({ name, onGo }: { name: string; onGo: (target: str
               <e.screen.Body />
             </div>
           </div>
-          <div className="top" style={e.screen.meta.height > height ? { background: e.screen.meta.background, height: e.screen.meta.header } : undefined}>
+          <div className="top-layer" style={e.screen.meta.height > height ? { background: e.screen.meta.background, height: e.screen.meta.header } : undefined}>
             <e.screen.Top />
           </div>
           <div className="bottom" style={{ height: e.screen.meta.height }}>

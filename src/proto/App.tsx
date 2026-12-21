@@ -56,40 +56,49 @@ export default function App() {
 
   return (
     <div className="app">
-      <aside className={'side' + (menu ? ' open' : '')}>
-        <div className="brand">
-          <div className="name">Spedia</div>
-          <div className="sub">Interactive prototype · redesign</div>
-        </div>
-        <p className="hint">Tap buttons, tabs and cards on the screen. A tap on an empty spot shows what can be tapped.</p>
+      <header className="top">
+        <a className="home" href="https://volkova.website/">Anastasia Volkova</a>
         <nav>
-          {SCENARIOS.map((s) => (
-            <section key={s.id} className={current?.id === s.id ? 'cur' : ''}>
-              <button className="sc" onClick={() => jump(s.screens[0][0])}>{s.title}</button>
-              {current?.id === s.id && (
-                <ol>
-                  {s.screens.map(([k, label]) => (
-                    <li key={k}>
-                      <button className={k === nav.screen ? 'on' : ''} onClick={() => jump(k)}>{label}</button>
-                    </li>
-                  ))}
-                </ol>
-              )}
-            </section>
-          ))}
+          <a className="pill" href="https://github.com/siavolkova/Spedia">GitHub</a>
+          <a className="pill" href="storybook/">Storybook</a>
+          <a className="pill pri" href="https://volkova.website/spedia.html">Case study</a>
         </nav>
-        <div className="foot">
-          <button className="restart" onClick={() => jump(START)}>Start over</button>
-          <a className="restart" href="storybook/">Design system</a>
-          <a className="restart" href="https://volkova.website/spedia.html">Read the case</a>
-        </div>
-      </aside>
-      <main className="stage">
-        <button className="menu-btn" aria-label="Scenarios" onClick={() => setMenu((m) => !m)}>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-        </button>
-        <Phone name={nav.screen} onGo={go} />
-      </main>
+      </header>
+      <div className="layout">
+        <aside className={'guide' + (menu ? ' open' : '')}>
+          <div className="brand"><img src="img/logo.webp" alt="Spedia" /></div>
+          <h1>A learning app.<br /><span>Clear next steps.</span></h1>
+          <p className="lead">Interactive prototype of a learning app for school students in Kuwait. Walk the student’s path from sign-up to the first quiz.</p>
+          <ol className="steps">
+            {SCENARIOS.map((s, i) => {
+              const on = current?.id === s.id
+              return (
+                <li key={s.id} className={on ? 'on' : ''}>
+                  <button className="sc" onClick={() => jump(s.screens[0][0])}><span className="n">{i + 1}</span>{s.title}</button>
+                  {on && (
+                    <ul>
+                      {s.screens.map(([k, label]) => (
+                        <li key={k}><button className={k === nav.screen ? 'cur' : ''} onClick={() => jump(k)}>{label}</button></li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              )
+            })}
+          </ol>
+          <button className="restart" onClick={() => jump(START)}>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+            Start over
+          </button>
+          <p className="note">Demo data only. Nothing you enter leaves the browser.</p>
+        </aside>
+        <main className="stage">
+          <button className="menu-btn" aria-label="Scenarios" onClick={() => setMenu((m) => !m)}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+          <Phone name={nav.screen} onGo={go} />
+        </main>
+      </div>
       {menu && <div className="scrim" onClick={() => setMenu(false)} />}
     </div>
   )
