@@ -48,6 +48,8 @@ import * as Score from "./Score.jsx"
 import * as ScoreLow from "./ScoreLow.jsx"
 import * as Solutions from "./Solutions.jsx"
 import * as Subject from "./Subject.jsx"
+import * as SubjectClosed from "./SubjectClosed.jsx"
 import * as SubjectPaid from "./SubjectPaid.jsx"
+import * as SubjectPaidClosed from "./SubjectPaidClosed.jsx"
 import * as SubjectU2 from "./SubjectU2.jsx"
-export default { Account, AchStart, Achievements, Ask, AskNew, AskSent, BuyCart, BuyHome, BuyOpen, BuyPlan, BuyShare, BuyWait, Exit, LiveFree, LiveFreeEmpty, LivePrivate, LiveRequest, LiveStream, NewAccount, NewAccountFilled, NewCode, NewGrade, NewGuest, NewHome, NewHomeAll, NewHomeOne, NewPhone, NewStage, NewTrack, NewUsername, Notes, Papers, ParentDone, ParentMsg, ParentPage, Player, PlayerEnd, Q, QRight, QSkip, QStart, QWrong, Quizzes, Review, ReviewAll, Score, ScoreLow, Solutions, Subject, SubjectPaid, SubjectU2 }
+export default { Account, AchStart, Achievements, Ask, AskNew, AskSent, BuyCart, BuyHome, BuyOpen, BuyPlan, BuyShare, BuyWait, Exit, LiveFree, LiveFreeEmpty, LivePrivate, LiveRequest, LiveStream, NewAccount, NewAccountFilled, NewCode, NewGrade, NewGuest, NewHome, NewHomeAll, NewHomeOne, NewPhone, NewStage, NewTrack, NewUsername, Notes, Papers, ParentDone, ParentMsg, ParentPage, Player, PlayerEnd, Q, QRight, QSkip, QStart, QWrong, Quizzes, Review, ReviewAll, Score, ScoreLow, Solutions, Subject, SubjectClosed, SubjectPaid, SubjectPaidClosed, SubjectU2 }

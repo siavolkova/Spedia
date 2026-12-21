@@ -34,21 +34,23 @@ NAV = {
     'NewTrack': [('Continue', 'NewAccount')],
     'NewAccount': [('Enter your name', 'NewAccountFilled'), ('Enter email', 'NewAccountFilled'), ("Let's go", 'NewAccountFilled')],
     'NewAccountFilled': [("Let's go", 'NewHome|new')],
-    'NewGuest': [('Sign in', 'NewPhone'), ('Get the bundle', 'NewPhone'), ('*tile', 'Subject')],
-    'NewHome': [('Get the bundle', 'BuyPlan'), ('*tile', 'Subject')],
-    'BuyHome': [('Get the bundle', 'BuyPlan'), ('*tile', 'Subject')],
-    'NewHomeOne': [('Continue', 'Player'), ('Upgrade', 'BuyPlan'), ('Live now', 'LiveStream'), ('*tile', 'BuyPlan'), ('*tile:Physics', 'SubjectPaid')],
-    'NewHomeAll': [('Continue', 'Player'), ('Live now', 'LiveStream'), ('*tile', 'SubjectPaid')],
+    'NewGuest': [('Sign in', 'NewPhone'), ('Get the bundle', 'NewPhone'), ('*tile', '@course')],
+    'NewHome': [('Get the bundle', 'BuyPlan'), ('*tile', '@course')],
+    'BuyHome': [('Get the bundle', 'BuyPlan'), ('*tile', '@course')],
+    'NewHomeOne': [('Continue', 'Player'), ('Upgrade', 'BuyPlan'), ('Live now', 'LiveStream'), ('*tile', 'BuyPlan'), ('*tile:Physics', 'SubjectPaidClosed')],
+    'NewHomeAll': [('Continue', 'Player'), ('Live now', 'LiveStream'), ('*tile', '@course')],
     'BuyPlan': [('Continue', 'BuyCart')],
     'BuyCart': [('Send the link', 'BuyShare')],
     'BuyShare': [('Messages', 'ParentMsg|waiting'), ('WhatsApp', 'ParentMsg|waiting'), ('Copy link', 'BuyWait|waiting'), ('Mail', 'ParentMsg|waiting')],
-    'BuyWait': [('Send again', 'BuyShare'), ('*tile', 'Subject')],
+    'BuyWait': [('Send again', 'BuyShare'), ('*tile', '@course')],
     'ParentMsg': [("Pay for Sara's lessons", 'ParentPage')],
     'ParentPage': [('Pay 29 KWD', 'ParentDone')],
     'ParentDone': [('Get the receipt', 'BuyOpen|paid')],
-    'BuyOpen': [('Start', 'Player'), ('Live now', 'LiveStream'), ('*tile', 'SubjectPaid')],
-    'Subject': COURSE_TABS + [('Watch', 'PlayerEnd'), ('Work & energy', 'SubjectU2'), ('Get Physics', 'BuyPlan'), ('Intro to Motion', 'PlayerEnd')],
-    'SubjectU2': COURSE_TABS + [('Watch', 'PlayerEnd'), ('Motion & forces', 'Subject'), ('Get Physics', 'BuyPlan')],
+    'BuyOpen': [('Start', 'Player'), ('Live now', 'LiveStream'), ('*tile', '@course')],
+    'Subject': COURSE_TABS + [('Watch', 'PlayerEnd'), ('Get Physics', 'BuyPlan'), ('Intro to Motion', 'PlayerEnd')],
+    'SubjectClosed': COURSE_TABS + [('Watch', 'PlayerEnd'), ('Get Physics', 'BuyPlan')],
+    'SubjectPaidClosed': COURSE_TABS + [('Continue lesson 7', 'Player')],
+    'SubjectU2': COURSE_TABS + [('Watch', 'PlayerEnd'), ('Get Physics', 'BuyPlan')],
     'Quizzes': COURSE_TABS + [('Watch', 'PlayerEnd'), ('Start', 'QStart'), ('Get Physics', 'BuyPlan')],
     'Notes': COURSE_TABS + [('Watch', 'PlayerEnd'), ('Get Physics', 'BuyPlan')],
     'PlayerEnd': [('Get the bundle', 'BuyPlan'), ('Only Physics', 'BuyPlan')],
@@ -78,11 +80,11 @@ NAV = {
 CLOSE = {'QSkip': 'Exit', 'Q': 'Exit', 'QWrong': 'Exit', 'QRight': 'Exit', 'Score': 'Player', 'ScoreLow': 'Player',
          'Review': 'Score', 'ReviewAll': 'Score'}
 BACK = {'NewCode': '@back', 'NewStage': '@back', 'NewGrade': '@back', 'NewTrack': '@back', 'NewAccount': '@back',
-        'NewAccountFilled': '@back', 'BuyCart': '@back', 'Subject': '@home', 'SubjectU2': '@home', 'Quizzes': '@home', 'Notes': '@home', 'SubjectPaid': '@home',
+        'NewAccountFilled': '@back', 'BuyCart': '@back', 'Subject': '@home', 'SubjectClosed': '@home', 'SubjectPaidClosed': '@home', 'SubjectU2': '@home', 'Quizzes': '@home', 'Notes': '@home', 'SubjectPaid': '@home',
         'Papers': '@home', 'Solutions': '@home', 'Player': '@course', 'QStart': '@course', 'PlayerEnd': '@course', 'Ask': 'Player',
         'AskNew': 'Player', 'AskSent': 'Player', 'BuyPlan': '@home', 'LiveRequest': '@live', 'LivePrivate': '@live', 'LiveStream': '@live'}
 # Links already drawn on the canvas that lead to old draft screens.
-REMAP = {'PlanSubject': 'BuyPlan', 'BuyCart': 'BuyPlan'}
+REMAP = {'PlanSubject': 'BuyPlan', 'BuyCart': 'BuyPlan', 'Subject': 'SubjectClosed', 'SubjectPaid': 'SubjectPaidClosed'}
 
 VOID = {'img', 'input', 'br', 'hr', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse', 'stop'}
 
@@ -162,7 +164,7 @@ def mark(screen, name):
         if href and href.endswith('.dc.html'):
             to = href[:-8]
             to = REMAP.get(to, to)
-            if to != name:
+            if to != name and to != COLLAPSED.get(name):
                 n.attrs['data-go'] = to
     for rule in rules:
         text, to = rule[0], rule[1]
@@ -258,9 +260,68 @@ def split(screen):
     return h, top, bottom, body
 
 
+# Course pages open with every unit collapsed: SubjectClosed and SubjectPaidClosed are made from the
+# expanded screens by taking out the lesson panel of unit 1. A tap on a unit header opens or closes it.
+COLLAPSED = {'SubjectClosed': 'Subject', 'SubjectPaidClosed': 'SubjectPaid'}
+UNITS = ('Motion & forces', 'Work & energy', 'Waves & sound')
+HEADS = {
+    'SubjectClosed': {'Motion & forces': 'Subject', 'Work & energy': 'SubjectU2'},
+    'Subject': {'Motion & forces': 'SubjectClosed', 'Work & energy': 'SubjectU2'},
+    'SubjectU2': {'Motion & forces': 'Subject', 'Work & energy': 'SubjectClosed'},
+    'SubjectPaidClosed': {'Motion & forces': 'SubjectPaid'},
+    'SubjectPaid': {'Motion & forces': 'SubjectPaidClosed'},
+}
+
+
+def setpx(n, key, v):
+    n.attrs['style'] = re.sub(r'((?:^|;)\s*' + key + r':\s*)-?[\d.]+px', lambda m: m.group(1) + f'{v:g}px', n.attrs['style'], count=1)
+
+
+def unit_card(screen):
+    return next(n for n in screen.kids if isinstance(n, Node) and UNITS[0] in n.text() and UNITS[2] in n.text())
+
+
+def collapse(screen):
+    import copy
+    card = unit_card(screen)
+    panel = next(n for n in card.kids if isinstance(n, Node) and (n.px('height') or 0) > 300)
+    cut = panel.px('height')
+    card.kids.remove(panel)
+    shift = lambda n, d: setpx(n, 'top', n.px('top') - d)
+    for n in card.kids:
+        if isinstance(n, Node) and n.px('top') > panel.px('top'):
+            shift(n, cut)
+    # unit 1 gets the closed chevron of unit 2, and a divider under it like the others
+    svgs = [n for n in card.kids if isinstance(n, Node) and n.tag == 'svg']
+    down = copy.deepcopy(svgs[1])
+    setpx(down, 'top', svgs[0].px('top'))
+    card.kids[card.kids.index(svgs[0])] = down
+    line = next(n for n in card.kids if isinstance(n, Node) and n.px('height') == 1)
+    sep = copy.deepcopy(line)
+    setpx(sep, 'top', 76)
+    card.kids.append(sep)
+    setpx(card, 'height', card.px('height') - cut)
+    for n in screen.kids:
+        if isinstance(n, Node) and n is not card and (n.px('top') or 0) > card.px('top'):
+            shift(n, cut)
+    setpx(screen, 'height', screen.px('height') - cut)
+
+
+def heads(screen, name):
+    card = unit_card(screen)
+    for n in list(card.kids):
+        if isinstance(n, Node) and n.own_text() in HEADS.get(name, {}):
+            y = n.px('top') - 16.5
+            card.kids.append(Node('div', {'data-go': HEADS[name][n.own_text()], 'style': f'position: absolute; left: 0px; top: {y:g}px; width: 100%; height: 76px'}, card))
+
+
 def build(name):
-    screen = parse(name)
+    screen = parse(COLLAPSED.get(name, name))
+    if name in COLLAPSED:
+        collapse(screen)
     mark(screen, name)
+    if name in HEADS:
+        heads(screen, name)
     h, top, bottom, body = split(screen)
     # tab bar: four labels at the bottom of the screen
     tb = [n for n in screen.kids if isinstance(n, Node) and (n.px('top') or 0) >= h - 100 and 'Achievements' in n.text() and 'Home' in n.text()]
@@ -273,7 +334,7 @@ def build(name):
                     cell.attrs['data-go'] = to
     bg = re.search(r'background:\s*([^;]+)', screen.attrs.get('style', '')).group(1)
     layer = lambda nodes, d: '\n'.join(jsx(n, d) for n in nodes)
-    src = (f'// Generated by tools/gen.py from design/boards/{name}.html. Do not edit by hand.\n'
+    src = (f'// Generated by tools/gen.py from design/boards/{COLLAPSED.get(name, name)}.html. Do not edit by hand.\n'
            f'export const meta = {{ height: {int(h)}, background: {json.dumps(bg)} }}\n\n'
            f'export function Body() {{\n  return (\n    <>\n{layer(body, 3)}\n    </>\n  )\n}}\n\n'
            f'export function Top() {{\n  return (\n    <>\n{layer(top, 3)}\n    </>\n  )\n}}\n\n'
@@ -283,7 +344,7 @@ def build(name):
 
 
 if __name__ == '__main__':
-    names = sorted(f[:-5] for f in os.listdir(BOARDS) if f.endswith('.html'))
+    names = sorted([f[:-5] for f in os.listdir(BOARDS) if f.endswith('.html')] + list(COLLAPSED))
     for n in NAV:
         assert n in names, n
     os.makedirs(OUT, exist_ok=True)

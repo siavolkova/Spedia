@@ -142,6 +142,7 @@ export function Body() {
         <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "17px", top: "714px", display: "block"}}>
           <path d="M5 9l7 6.500L19 9" />
         </svg>
+        <div data-go="SubjectPaidClosed" style={{position: "absolute", left: "0px", top: "0px", width: "100%", height: "76px"}} />
       </div>
       <div style={{position: "absolute", left: "20px", top: "1158px", width: "350px", height: "76px", boxSizing: "border-box", borderRadius: "18px", background: "linear-gradient(270deg, #2A6648, #28333B 85%)", border: "1px solid #3B7556"}}>
         <div style={{position: "absolute", left: "293px", top: "17px", width: "40px", height: "40px", boxSizing: "border-box", borderRadius: "12px", background: "rgba(20,28,34,0.45)"}}>

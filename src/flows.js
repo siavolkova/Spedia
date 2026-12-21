@@ -22,8 +22,8 @@ export const SCENARIOS = [
   },
   {
     id: 'course', title: 'Course page', screens: [
-      ['Subject', 'Lessons, before purchase'], ['Quizzes', 'Practice, before purchase'], ['Notes', 'Materials, before purchase'],
-      ['PlayerEnd', 'End of the free lesson'], ['SubjectPaid', 'Course purchased'], ['Papers', 'Practice'], ['Solutions', 'Materials'],
+      ['SubjectClosed', 'Lessons, before purchase'], ['Subject', 'Unit open'], ['Quizzes', 'Practice, before purchase'], ['Notes', 'Materials, before purchase'],
+      ['PlayerEnd', 'End of the free lesson'], ['SubjectPaidClosed', 'Course purchased'], ['SubjectPaid', 'Unit open'], ['Papers', 'Practice'], ['Solutions', 'Materials'],
       ['Player', 'Lesson'], ['Ask', 'Ask a Teacher'], ['AskNew', 'Question with a photo'], ['AskSent', 'Question sent'],
     ],
   },
@@ -47,7 +47,7 @@ export const SCENARIOS = [
 const STATE = {
   NewGuest: 'guest', NewPhone: 'guest', NewUsername: 'guest', NewCode: 'guest', NewStage: 'guest', NewGrade: 'guest',
   NewTrack: 'guest', NewAccount: 'guest', NewAccountFilled: 'guest',
-  NewHome: 'new', BuyHome: 'new', BuyPlan: 'new', BuyCart: 'new', BuyShare: 'new', Subject: 'new', SubjectU2: 'new',
+  NewHome: 'new', BuyHome: 'new', BuyPlan: 'new', BuyCart: 'new', BuyShare: 'new', Subject: 'new', SubjectClosed: 'new', SubjectU2: 'new',
   Quizzes: 'new', Notes: 'new', PlayerEnd: 'new',
   BuyWait: 'waiting', ParentMsg: 'waiting', ParentPage: 'waiting', ParentDone: 'waiting',
 }
@@ -62,7 +62,7 @@ export function resolve(target, state) {
   const paid = s === 'paid'
   const named = {
     '@home': HOME[s],
-    '@course': paid ? 'SubjectPaid' : 'Subject',
+    '@course': paid ? 'SubjectPaidClosed' : 'SubjectClosed',
     '@practice': paid ? 'Papers' : 'Quizzes',
     '@materials': paid ? 'Solutions' : 'Notes',
     '@ach': paid ? 'Achievements' : 'AchStart',

@@ -76,37 +76,37 @@ export function Body() {
       </div>
       <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "377.5px", fontFamily: "Alexandria, sans-serif", fontSize: "22px", fontWeight: "700", lineHeight: "29px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Subjects</div>
       <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "409.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.8px", fontWeight: "400", lineHeight: "19px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>Grade 11 · Science</div>
-      <div aria-label="Physics, open" style={{position: "absolute", left: "201px", top: "440px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="SubjectPaid">
+      <div aria-label="Physics, open" style={{position: "absolute", left: "201px", top: "440px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="@course">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/physics.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "83.5px", transform: "translateX(-50%)", top: "121px", fontFamily: "Alexandria, sans-serif", fontSize: "17px", fontWeight: "700", lineHeight: "22px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>Physics</div>
       </div>
-      <div aria-label="Chemistry, open" style={{position: "absolute", left: "20px", top: "440px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="SubjectPaid">
+      <div aria-label="Chemistry, open" style={{position: "absolute", left: "20px", top: "440px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="@course">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/chemistry.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "83.5px", transform: "translateX(-50%)", top: "121px", fontFamily: "Alexandria, sans-serif", fontSize: "17px", fontWeight: "700", lineHeight: "22px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>Chemistry</div>
       </div>
-      <div aria-label="Math, open" style={{position: "absolute", left: "201px", top: "621px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="SubjectPaid">
+      <div aria-label="Math, open" style={{position: "absolute", left: "201px", top: "621px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="@course">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/math.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "83.5px", transform: "translateX(-50%)", top: "121px", fontFamily: "Alexandria, sans-serif", fontSize: "17px", fontWeight: "700", lineHeight: "22px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>Math</div>
       </div>
-      <div aria-label="Biology, open" style={{position: "absolute", left: "20px", top: "621px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="SubjectPaid">
+      <div aria-label="Biology, open" style={{position: "absolute", left: "20px", top: "621px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="@course">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/biology.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "83.5px", transform: "translateX(-50%)", top: "121px", fontFamily: "Alexandria, sans-serif", fontSize: "17px", fontWeight: "700", lineHeight: "22px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>Biology</div>
       </div>
-      <div aria-label="Arabic, open" style={{position: "absolute", left: "201px", top: "802px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="SubjectPaid">
+      <div aria-label="Arabic, open" style={{position: "absolute", left: "201px", top: "802px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="@course">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/arabic.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "83.5px", transform: "translateX(-50%)", top: "121px", fontFamily: "Alexandria, sans-serif", fontSize: "17px", fontWeight: "700", lineHeight: "22px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>Arabic</div>
       </div>
-      <div aria-label="Islam, open" style={{position: "absolute", left: "20px", top: "802px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="SubjectPaid">
+      <div aria-label="Islam, open" style={{position: "absolute", left: "20px", top: "802px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="@course">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/islam.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>

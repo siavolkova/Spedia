@@ -44,7 +44,7 @@ export function Body() {
         <div style={{position: "absolute", left: "293px", top: "18px", width: "40px", height: "40px", boxSizing: "border-box", borderRadius: "12px", background: "#303D48"}}>
           <div style={{position: "absolute", left: "20px", transform: "translateX(-50%)", top: "9.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#18BDBD", textAlign: "center", whiteSpace: "nowrap"}}>1</div>
         </div>
-        <div style={{position: "absolute", left: "279px", transform: "translateX(-100%)", top: "16.5px", fontFamily: "Alexandria, sans-serif", fontSize: "15.8px", fontWeight: "700", lineHeight: "21px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}} data-go="Subject">Motion &amp; forces</div>
+        <div style={{position: "absolute", left: "279px", transform: "translateX(-100%)", top: "16.5px", fontFamily: "Alexandria, sans-serif", fontSize: "15.8px", fontWeight: "700", lineHeight: "21px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Motion &amp; forces</div>
         <div style={{position: "absolute", left: "279px", transform: "translateX(-100%)", top: "41.5px", fontFamily: "Alexandria, sans-serif", fontSize: "12.8px", fontWeight: "400", lineHeight: "17px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>8 lessons · 1 h 38 min</div>
         <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "17px", top: "30px", display: "block"}}>
           <path d="M5 9l7 6.500L19 9" />
@@ -142,6 +142,8 @@ export function Body() {
         <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "17px", top: "656px", display: "block"}}>
           <path d="M5 9l7 6.500L19 9" />
         </svg>
+        <div data-go="Subject" style={{position: "absolute", left: "0px", top: "0px", width: "100%", height: "76px"}} />
+        <div data-go="SubjectClosed" style={{position: "absolute", left: "0px", top: "76px", width: "100%", height: "76px"}} />
       </div>
       <div style={{position: "absolute", left: "20px", top: "1080px", width: "350px", height: "76px", boxSizing: "border-box", borderRadius: "18px", background: "linear-gradient(270deg, #2A6648, #28333B 85%)", border: "1px solid #3B7556"}}>
         <div style={{position: "absolute", left: "293px", top: "17px", width: "40px", height: "40px", boxSizing: "border-box", borderRadius: "12px", background: "rgba(20,28,34,0.45)"}}>
