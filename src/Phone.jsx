@@ -53,7 +53,7 @@ export default function Phone({ name, screen, onGo }) {
             <Body />
           </div>
         </div>
-        <div className="top" style={tall ? { background: meta.background } : null}>
+        <div className="top" style={tall ? { background: meta.background, height: meta.header } : null}>
           <Top />
         </div>
         <div className="bottom" style={{ height: meta.height }}>
