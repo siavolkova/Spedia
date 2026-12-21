@@ -80,6 +80,7 @@ export default function App() {
         </nav>
         <div className="foot">
           <button className="restart" onClick={() => jump(START)}>Start over</button>
+          <a className="restart" href="storybook/">Design system</a>
           <a className="restart" href="https://volkova.website/spedia.html">Read the case</a>
         </div>
       </aside>
