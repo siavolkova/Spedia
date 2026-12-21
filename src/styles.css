@@ -1,8 +1,8 @@
 @import "tailwindcss";
-@import "@fontsource/alexandria/400.css";
-@import "@fontsource/alexandria/500.css";
-@import "@fontsource/alexandria/600.css";
-@import "@fontsource/alexandria/700.css";
+@import "@fontsource/alexandria/latin-400.css";
+@import "@fontsource/alexandria/latin-500.css";
+@import "@fontsource/alexandria/latin-600.css";
+@import "@fontsource/alexandria/latin-700.css";
 
 /* Spedia tokens, taken from the redesign canvas */
 @theme {
