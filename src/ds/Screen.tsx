@@ -6,7 +6,7 @@ type Props = { header?: ReactNode; footer?: ReactNode; children: ReactNode; clas
 // A phone screen: status bar, an optional header, content that scrolls, and a footer pinned to the bottom.
 export function Screen({ header, footer, children, className = '' }: Props) {
   return (
-    <div dir="rtl" className="relative flex h-full flex-col bg-bg text-ink">
+    <div dir="rtl" className="relative flex h-full flex-col bg-bg font-sans text-ink">
       <StatusBar />
       {header}
       <div className={`no-scrollbar min-h-0 flex-1 overflow-y-auto px-[20px] ${className}`}>{children}</div>

@@ -1,0 +1,22 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Overview" />
+
+# Spedia design system
+
+Components of the Spedia redesign, a learning app for school students in Kuwait, rebuilt in React from the screens of the case. Everything here is used in the [live prototype](../).
+
+**Arabic first.** The app is read right to left, so every component is laid out with logical properties (start and end, not left and right). The texts in this case are in English for reading; each runs inside `<bdi>`, so English words keep their order while the layout stays Arabic.
+
+**Dark base, one teal signal.** Teal marks the one thing to do next: the main button, a selected answer, the field to fill. Text on teal is dark. Coral is only for live, green and red only for right and wrong answers.
+
+## How to read it
+
+- **Foundations**: colours, type, radii and icons measured from the screens.
+- **Buttons, Inputs, Selection, Navigation**: the building blocks, each with a Playground and a page of variants and states.
+
+Under each example a caption says which screen it comes from.
+
+## Built with
+
+React 19 · TypeScript · Tailwind CSS 4 (tokens in `@theme`) · Storybook

@@ -6,7 +6,7 @@ type Props = { step: number; of: number; onBack?: () => void }
 export function StepHeader({ step, of, onBack }: Props) {
   return (
     <div className="flex-none pt-[12px]">
-      <div className="flex h-[18px] items-center justify-between ps-[4px] pe-[20px]">
+      <div className="flex h-[18px] items-center justify-between ps-[24px] pe-[40px]">
         <button onClick={onBack} aria-label="Back" className="-m-[12px] p-[12px] text-ink"><Icon name="back" size={18} /></button>
         <bdi className="t-caption text-muted">{step} of {of}</bdi>
       </div>
