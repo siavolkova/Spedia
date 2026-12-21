@@ -1,6 +1,9 @@
 // Scenarios shown in the side menu, and how the prototype picks screens that depend on what the student bought.
 
-export const SCENARIOS = [
+export type State = 'guest' | 'new' | 'waiting' | 'paid'
+export type Scenario = { id: string; title: string; screens: [string, string][] }
+
+export const SCENARIOS: Scenario[] = [
   {
     id: 'signup', title: 'Sign-up and onboarding', screens: [
       ['NewPhone', 'Sign up by phone'], ['NewUsername', 'Or by username'], ['NewCode', 'SMS code'],
@@ -44,23 +47,23 @@ export const SCENARIOS = [
 ]
 
 // What the student has bought when a screen is opened from the menu.
-const STATE = {
+const STATE: Record<string, State> = {
   NewGuest: 'guest', NewPhone: 'guest', NewUsername: 'guest', NewCode: 'guest', NewStage: 'guest', NewGrade: 'guest',
   NewTrack: 'guest', NewAccount: 'guest', NewAccountFilled: 'guest',
   NewHome: 'new', BuyHome: 'new', BuyPlan: 'new', BuyCart: 'new', BuyShare: 'new', Subject: 'new', SubjectClosed: 'new', SubjectU2: 'new',
   Quizzes: 'new', Notes: 'new', PlayerEnd: 'new',
   BuyWait: 'waiting', ParentMsg: 'waiting', ParentPage: 'waiting', ParentDone: 'waiting',
 }
-export const stateOf = (screen) => STATE[screen] || 'paid'
+export const stateOf = (screen: string): State => STATE[screen] || 'paid'
 
-const HOME = { guest: 'NewGuest', new: 'NewHome', waiting: 'BuyWait', paid: 'NewHomeAll' }
+const HOME: Record<State, string> = { guest: 'NewGuest', new: 'NewHome', waiting: 'BuyWait', paid: 'NewHomeAll' }
 
 // Turns a target from the screens into a screen name and the purchase state after it.
-export function resolve(target, state) {
+export function resolve(target: string, state: State): { screen: string; state: State } {
   const [to, next] = target.split('|')
-  const s = next || state
+  const s = (next as State) || state
   const paid = s === 'paid'
-  const named = {
+  const named: Record<string, string> = {
     '@home': HOME[s],
     '@course': paid ? 'SubjectPaidClosed' : 'SubjectClosed',
     '@practice': paid ? 'Papers' : 'Quizzes',
@@ -72,6 +75,6 @@ export function resolve(target, state) {
   return { screen: named[to] || to, state: s }
 }
 
-export function scenarioOf(screen) {
+export function scenarioOf(screen: string) {
   return SCENARIOS.find((s) => s.screens.some(([k]) => k === screen))
 }

@@ -1,0 +1,16 @@
+import type { ReactNode } from 'react'
+import { StatusBar } from './StatusBar'
+
+type Props = { header?: ReactNode; footer?: ReactNode; children: ReactNode; className?: string }
+
+// A phone screen: status bar, an optional header, content that scrolls, and a footer pinned to the bottom.
+export function Screen({ header, footer, children, className = '' }: Props) {
+  return (
+    <div dir="rtl" className="relative flex h-full flex-col bg-bg text-ink">
+      <StatusBar />
+      {header}
+      <div className={`no-scrollbar min-h-0 flex-1 overflow-y-auto px-[20px] ${className}`}>{children}</div>
+      {footer && <div className="flex-none px-[20px] pb-[28px] pt-[12px]">{footer}</div>}
+    </div>
+  )
+}

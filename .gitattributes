@@ -1,0 +1,3 @@
+# Screens generated from the design canvas and the canvas snapshots are not hand-written code
+src/generated/** linguist-generated
+design/** linguist-documentation

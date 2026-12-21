@@ -16,7 +16,7 @@ from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOARDS = os.path.join(ROOT, 'design', 'boards')
-OUT = os.path.join(ROOT, 'src', 'screens')
+OUT = os.path.join(ROOT, 'src', 'generated')
 IMAGES = json.load(open(os.path.join(ROOT, 'design', 'images.json')))
 
 # Targets: a screen name, or a name the app resolves from its state:
