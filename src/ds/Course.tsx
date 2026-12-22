@@ -37,7 +37,7 @@ export function FreeLesson({ title, lesson, onWatch }: { title: string; lesson: 
         <bdi className="text-[13.2px] leading-[17px] text-soft">{lesson}</bdi>
       </div>
       <button onClick={onWatch} className="flex h-[36px] w-[96px] flex-none items-center justify-center gap-[6px] rounded-segment bg-teal text-[13.5px] leading-[18px] font-semibold text-on-teal">
-        <bdi>Watch</bdi><Icon name="play" size={17} />
+        <bdi>Watch</bdi><Icon name="play" size={17} color="var(--color-on-teal)" className="text-ink" />
       </button>
     </div>
   )
