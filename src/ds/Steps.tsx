@@ -1,4 +1,8 @@
+import { motion } from 'motion/react'
+import { useContext, useEffect, useState } from 'react'
 import { Icon } from './Icon'
+import { TIME, useMotionTokens } from './motion'
+import { LastStep } from './ScreenSwitch'
 
 type Props = { step: number; of: number; onBack?: () => void }
 
@@ -15,11 +19,19 @@ export function StepHeader({ step, of, onBack }: Props) {
   )
 }
 
+// Only the segment that changed moves: it fills from the right going forward and empties going back.
 export function Progress({ step, of, className = '' }: { step: number; of: number; className?: string }) {
+  const m = useMotionTokens()
+  const last = useContext(LastStep)
+  const [from] = useState(last?.current ?? 0)
+  useEffect(() => { if (last) last.current = step }, [last, step])
   return (
     <div className={`flex gap-[8px] ${className}`} role="progressbar" aria-valuenow={step} aria-valuemax={of}>
       {Array.from({ length: of }, (_, i) => (
-        <span key={i} className={`h-[4px] flex-1 rounded-[2px] ${i < step ? 'bg-teal' : 'bg-line'}`} />
+        <span key={i} className="h-[4px] flex-1 overflow-hidden rounded-[2px] bg-line">
+          <motion.span className="block h-full rounded-[2px] bg-teal" initial={{ width: i < from ? '100%' : '0%' }} animate={{ width: i < step ? '100%' : '0%' }}
+            transition={m.reduced ? { duration: 0 } : m.inOut(TIME.step)} />
+        </span>
       ))}
     </div>
   )

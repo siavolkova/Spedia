@@ -1,5 +1,7 @@
+import { AnimatePresence, motion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { Icon, type IconName } from './Icon'
+import { Appear, TIME, useCount, useMotionTokens } from './motion'
 
 // Top bar of a course: back on the right, the semester on the left, a line under it.
 export function CourseBar({ semester, onBack }: { semester: string; onBack?: () => void }) {
@@ -43,11 +45,11 @@ export function FreeLesson({ title, lesson, onWatch }: { title: string; lesson: 
 
 // After purchase: how much is done and what comes next.
 export function CourseProgress({ done, total, next }: { done: number; total: number; next: string }) {
-  const pct = Math.round((done / total) * 100)
+  const pct = useCount(Math.round((done / total) * 100), TIME.bar, 200)
   return (
     <div className="flex h-[92px] flex-col rounded-card bg-teal-deep px-[16px] pt-[14px]">
       <div className="flex justify-between text-[15px] leading-[20px] font-semibold">
-        <bdi>{done} of {total} lessons done</bdi><span className="text-teal">{pct}%</span>
+        <bdi>{done} of {total} lessons done</bdi><span className="text-teal tabular-nums">{Math.round(pct)}%</span>
       </div>
       <div className="mt-[8px] h-[5px] rounded-[3px] bg-[#2C5457]"><div className="h-full rounded-[3px] bg-teal" style={{ width: `${pct}%` }} /></div>
       <bdi className="mt-[12.5px] text-[13.2px] leading-[17px] text-soft">{next}</bdi>
@@ -106,6 +108,7 @@ export function UnitTest({ locked, onOpen }: { locked: boolean; onOpen?: () => v
 export type Unit = { title: string; meta: string; lessons?: Lesson[]; testLocked?: boolean }
 
 function UnitHeader({ n, unit, open, onToggle, line }: { n: number; unit: Unit; open: boolean; onToggle: () => void; line: boolean }) {
+  const m = useMotionTokens()
   return (
     <button onClick={onToggle} aria-expanded={open} className={`flex h-[76px] w-full items-center gap-[14px] ps-[15px] pe-[17px] text-right ${line ? 'border-t border-line' : ''}`}>
       <span className="grid size-[40px] flex-none place-items-center rounded-segment bg-raised t-item text-teal">{n}</span>
@@ -113,7 +116,7 @@ function UnitHeader({ n, unit, open, onToggle, line }: { n: number; unit: Unit; 
         <bdi className="text-[15.8px] leading-[21px] font-bold">{unit.title}</bdi>
         <bdi className="text-[12.8px] leading-[17px] text-muted">{unit.meta}</bdi>
       </span>
-      <Icon name={open ? 'up' : 'down'} size={16} />
+      <motion.span initial={false} animate={{ rotate: open ? 180 : 0 }} transition={m.reduced ? { duration: 0 } : m.out(300)}><Icon name="down" size={16} /></motion.span>
     </button>
   )
 }
@@ -122,6 +125,7 @@ type UnitsProps = { units: Unit[]; open: number | null; onToggle: (i: number) =>
 
 // The units of a course in one card. A tap on a unit opens its lessons; one unit is open at a time.
 export function UnitList({ units, open, onToggle, onLesson, onTest }: UnitsProps) {
+  const m = useMotionTokens()
   return (
     <div className="overflow-hidden rounded-card border border-line bg-surface">
       {units.map((u, i) => {
@@ -129,20 +133,20 @@ export function UnitList({ units, open, onToggle, onLesson, onTest }: UnitsProps
         return (
           <div key={u.title}>
             <UnitHeader n={i + 1} unit={u} open={isOpen} onToggle={() => onToggle(i)} line={i > 0 && open !== i - 1} />
-            <div className="grid transition-[grid-template-rows] duration-300 ease-out" style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}>
-              <div className="overflow-hidden">
-                {u.lessons && (
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div className="overflow-hidden" initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} transition={m.reduced ? { duration: 0 } : m.out(300)}>
                   <div className="rounded-[14px] bg-[#182028]">
-                    {u.lessons.map((l) => (
-                      <div key={l.title} className="relative after:absolute after:inset-x-[15px] after:bottom-0 after:h-px after:bg-line">
+                    {u.lessons!.map((l, n) => (
+                      <Appear key={l.title} index={n} step={30} y={8} ms={200} delay={60} className="relative after:absolute after:inset-x-[15px] after:bottom-0 after:h-px after:bg-line">
                         <LessonRow lesson={l} onOpen={() => onLesson?.(l)} />
-                      </div>
+                      </Appear>
                     ))}
-                    <UnitTest locked={!!u.testLocked} onOpen={onTest} />
+                    <Appear index={u.lessons!.length} step={30} y={8} ms={200} delay={60}><UnitTest locked={!!u.testLocked} onOpen={onTest} /></Appear>
                   </div>
-                )}
-              </div>
-            </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         )
       })}
