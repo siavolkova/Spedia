@@ -11,7 +11,7 @@ export const LastStep = createContext<{ current: number } | null>(null)
 // 0 fades the new screen in over the old one: tabs of the app and sheets.
 export type Direction = 1 | -1 | 0
 
-export function ScreenSwitch({ id, direction, still = true, notice, children }: { id: string; direction: Direction; still?: boolean; notice?: ReactNode; children: ReactNode }) {
+export function ScreenSwitch({ id, direction, notice, children }: { id: string; direction: Direction; notice?: ReactNode; children: ReactNode }) {
   const m = useMotionTokens()
   const lastStep = useRef(0)
   const shift = m.reduced ? 0 : 24
@@ -31,7 +31,7 @@ export function ScreenSwitch({ id, direction, still = true, notice, children }: 
       </AnimatePresence>
       {notice && <div className="pointer-events-none absolute inset-0 z-[2] overflow-hidden">{notice}</div>}
       {/* the status bar belongs to the phone: it stays still while screens change under it */}
-      {still && <div className="pointer-events-none absolute inset-x-0 top-0 z-[3] bg-bg"><StatusBar /></div>}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-[3] bg-bg"><StatusBar /></div>
     </div>
     </LastStep.Provider>
   )

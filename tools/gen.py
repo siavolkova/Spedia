@@ -59,12 +59,10 @@ NAV = {
     'Solutions': COURSE_TABS + [('Continue lesson 7', 'Player')],
     'Player': [('Ask a Teacher', 'Ask'), ('Start quiz', 'QStart')],
     'Ask': [('Type your question', 'AskNew')],
-    'QStart': [('Start quiz', 'QSkip', 1), ('Not now', 'Player')],
     'QSkip': [('Second law of motion', 'Q'), ('Skip', 'QRight')],
     'Q': [('Check answer', 'QWrong'), ('Skip', 'QRight')],
     'QWrong': [('Next question', 'QRight')],
     'QRight': [('See the result', 'Score')],
-    'Exit': [('Keep going', 'Q'), ('Leave', 'Player')],
     'Score': [('Review answers', 'Review'), ('Try again', 'QSkip'), ("Newton's Laws", 'Player')],
     'ScoreLow': [('Review answers', 'Review'), ('Try again', 'QSkip'), ("Newton's Laws", 'Player'), ('Forces', 'Player')],
     'Review': [('All · 5', 'ReviewAll'), ('Next lesson', 'Player')],
@@ -279,6 +277,8 @@ def split(screen):
 # Player also exports Head: its title and the video above the tabs.
 TAB_CONTENT = {'Papers': 368, 'Solutions': 368, 'Quizzes': 348, 'Notes': 348, 'Player': 404}
 
+# A sheet drawn over another screen: only the sheet itself is used, its close button goes back.
+SHEETS = {'BuyShare'}
 # Drawn on the canvas, shown by a component: the payment notice slides over the screen (src/ds/Notice.tsx).
 DROP = {'BuyOpen': 'Payment received'}
 
@@ -347,6 +347,10 @@ def build(name):
     if name in HEADS:
         heads(screen, name)
     h, head, top, bottom, body = split(screen)
+    if name in SHEETS:
+        at = next(i for i, n in enumerate(body) if (n.px('left'), n.px('top'), height(n)) == (0, 0, h)) + 1  # after the dimming
+        body = body[at:]
+        body[0].kids[0].attrs['data-go'] = '@back'
     if name in TAB_CONTENT:
         above = [n for n in body if (n.px('top') or 0) < TAB_CONTENT[name] - 48]
         body = [n for n in body if (n.px('top') or 0) > TAB_CONTENT[name]]

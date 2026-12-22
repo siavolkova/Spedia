@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   AnswerNote, AnswerOption, Appear, Button, CourseProgress, EASE, MotionSettings, Notice, OptionCard, ResultSummary, ScreenSwitch, Segmented,
-  SPRING, StepHeader, SubjectTile, TIME, Title, UnitList, useMotionTokens, type AnswerState, type Direction, type Ease, type Time,
+  Sheet, SheetBody, SPRING, StepHeader, SubjectTile, TIME, Title, UnitList, useMotionTokens, type AnswerState, type Direction, type Ease, type Time,
 } from '../ds'
 import { units } from '../screens/course-data'
 
@@ -148,6 +148,24 @@ export const PaymentNotice: S = story('Slides out from under the status bar over
     <ScreenSwitch id="home" direction={0} notice={<Notice title="Payment received" text="All 6 subjects are open" />}><div className="h-full bg-bg" /></ScreenSwitch>
   </div>
 ))
+
+function SheetView() {
+  const [open, setOpen] = useState(false)
+  useSteps([400, () => setOpen(true)])
+  return (
+    <div className="relative -mx-[20px] h-[460px] w-[390px] overflow-hidden bg-bg">
+      <div className="px-[20px] pt-[80px]"><Button onClick={() => setOpen(true)}>Start quiz</Button></div>
+      <AnimatePresence>
+        {open && (
+          <Sheet label="Newton's Laws quiz" onClose={() => setOpen(false)}>
+            <SheetBody title="Newton's Laws quiz" className="pb-[28px]"><Button className="mt-[24px]" onClick={() => setOpen(false)}>Not now</Button></SheetBody>
+          </Sheet>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+export const BottomSheet: S = story('The screen dims, the sheet comes from the bottom and goes back down. Tap outside to close it. Used before the quiz, on leaving it and for the payment link.', ['sheet', 'row'], 'out', SheetView)
 
 // All times and curves in one place.
 const USE: Record<Time, string> = {

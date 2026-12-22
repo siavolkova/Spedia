@@ -59,7 +59,7 @@ export function Body() {
         <div style={{display: "block", color: "#FFFFFF", textDecoration: "none", position: "absolute", left: "20px", top: "128px", width: "350px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#18BDBD"}} data-go="Q">
           <div style={{position: "absolute", left: "175px", transform: "translateX(-50%)", top: "15.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#1E252E", textAlign: "center", whiteSpace: "nowrap"}}>Keep going</div>
         </div>
-        <div style={{position: "absolute", left: "195px", transform: "translateX(-50%)", top: "204px", fontFamily: "Alexandria, sans-serif", fontSize: "15px", fontWeight: "600", lineHeight: "20px", color: "#FF7A6B", textAlign: "center", whiteSpace: "nowrap"}} data-go="Player">Leave</div>
+        <div style={{position: "absolute", left: "195px", transform: "translateX(-50%)", top: "204px", fontFamily: "Alexandria, sans-serif", fontSize: "15px", fontWeight: "600", lineHeight: "20px", color: "#FF7A6B", textAlign: "center", whiteSpace: "nowrap"}}>Leave</div>
       </div>
     </>
   )

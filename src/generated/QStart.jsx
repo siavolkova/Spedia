@@ -125,7 +125,7 @@ export function Body() {
         <div style={{display: "block", color: "#FFFFFF", textDecoration: "none", position: "absolute", left: "20px", top: "200px", width: "350px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#18BDBD"}} data-go="QSkip">
           <div style={{position: "absolute", left: "175px", transform: "translateX(-50%)", top: "15.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#1E252E", textAlign: "center", whiteSpace: "nowrap"}}>Start quiz</div>
         </div>
-        <div style={{position: "absolute", left: "195px", transform: "translateX(-50%)", top: "276px", fontFamily: "Alexandria, sans-serif", fontSize: "15px", fontWeight: "600", lineHeight: "20px", color: "#18BDBD", textAlign: "center", whiteSpace: "nowrap"}} data-go="Player">Not now</div>
+        <div style={{position: "absolute", left: "195px", transform: "translateX(-50%)", top: "276px", fontFamily: "Alexandria, sans-serif", fontSize: "15px", fontWeight: "600", lineHeight: "20px", color: "#18BDBD", textAlign: "center", whiteSpace: "nowrap"}}>Not now</div>
       </div>
     </>
   )

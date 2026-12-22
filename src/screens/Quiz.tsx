@@ -1,9 +1,8 @@
-import { AnimatePresence, motion } from 'motion/react'
-import { StatusBar, AnswerNote, AnswerOption, Appear, Button, Icon, QuizBar, Screen, useMotionTokens, type AnswerState } from '../ds'
+import { AnswerNote, AnswerOption, Appear, Button, Icon, QuizBar, Screen, type AnswerState } from '../ds'
 import type { ScreenProps } from './types'
 
 export type QuestionStage = 'open' | 'picked' | 'checked'
-type Props = ScreenProps & { n: 3 | 5; stage: QuestionStage; leaving?: boolean }
+type Props = ScreenProps & { n: 3 | 5; stage: QuestionStage }
 
 const ASK = {
   3: {
@@ -22,8 +21,7 @@ const ASK = {
 
 // One question from the first look to the explanation. The screen stays in place, only the answers move.
 // The path is fixed, as on the canvas: question 3 goes wrong, question 5 goes right.
-export function Question({ go, from, n, stage, leaving = false }: Props) {
-  const m = useMotionTokens()
+export function Question({ go, n, stage }: Props) {
   const q = ASK[n]
   const wrong = q.pick !== q.right
   const checked = stage === 'checked'
@@ -41,7 +39,6 @@ export function Question({ go, from, n, stage, leaving = false }: Props) {
       </div>
     )
   return (
-    <div className="relative h-full">
       <Screen bar header={<QuizBar title="Newton's Laws quiz" time={q.time[stage]} onClose={() => go('Exit')} />} footer={footer} className="pb-[20px]">
         <p className="m-0 mt-[14px] t-caption text-muted"><bdi>Question {n} of 5</bdi></p>
         <div className="mt-[9px] flex gap-[6px]" aria-hidden="true">
@@ -68,22 +65,5 @@ export function Question({ go, from, n, stage, leaving = false }: Props) {
           </>
         )}
       </Screen>
-      <AnimatePresence initial={false}>
-        {leaving && (
-          <motion.div key="leave" dir="rtl" className="absolute inset-0 overflow-hidden font-sans text-ink" exit={{ opacity: 1 }}>
-            <motion.div className="absolute inset-0 bg-[rgba(10,14,18,0.72)]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={m.out(m.reduced ? m.time.fade : m.time.row)} />
-            <div className="absolute inset-x-0 top-0"><StatusBar /></div>
-            <motion.div role="dialog" aria-label="Leave the quiz?" className="absolute inset-x-0 bottom-0 h-[292px] rounded-t-[24px] bg-surface px-[20px]"
-              initial={m.reduced ? { opacity: 0 } : { y: '100%' }} animate={m.reduced ? { opacity: 1 } : { y: 0 }} exit={m.reduced ? { opacity: 0 } : { y: '100%' }} transition={m.out(m.reduced ? m.time.fade : m.time.sheet)}>
-              <span className="mx-auto mt-[10px] block h-[4px] w-[40px] rounded-[2px] bg-[#4F6470]" />
-              <bdi className="mt-[16.5px] block text-[21px] leading-[27px] font-bold">Leave the quiz?</bdi>
-              <p className="m-0 mt-[8px] text-[14.5px] leading-[22px] text-soft"><bdi className="block">Your 2 answers will not be saved,</bdi><bdi className="block">next time you start from question 1.</bdi></p>
-              <Button className="mt-[17px]" onClick={() => go(from?.startsWith('Q') ? '@back' : 'Q')}>Keep going</Button>
-              <button onClick={() => go('Player')} className="mx-auto mt-[12px] block p-[12px] t-body font-semibold text-red"><bdi>Leave</bdi></button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
   )
 }

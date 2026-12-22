@@ -4,61 +4,8 @@ export const meta = { height: 844, header: 54, background: "#1E252E" }
 export function Body() {
   return (
     <>
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "348px", top: "75px", display: "block"}}>
-        <path d="M9 5l7 7-7 7" />
-      </svg>
-      <div style={{position: "absolute", left: "195px", transform: "translateX(-50%)", top: "73.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>Your order</div>
-      <div style={{position: "absolute", left: "0px", top: "116px", width: "390px", height: "1px", boxSizing: "border-box", background: "#3A4956"}} />
-      <div style={{position: "absolute", left: "20px", top: "136px", width: "350px", height: "84px", boxSizing: "border-box", borderRadius: "18px", background: "#26313B", border: "1px solid #3A4956"}}>
-        <div style={{position: "absolute", left: "331px", transform: "translateX(-100%)", top: "16.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16.5px", fontWeight: "700", lineHeight: "21px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Science bundle</div>
-        <div style={{position: "absolute", left: "331px", transform: "translateX(-100%)", top: "44px", fontFamily: "Alexandria, sans-serif", fontSize: "13.5px", fontWeight: "400", lineHeight: "18px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>6 subjects · full semester</div>
-        <div style={{position: "absolute", left: "17px", top: "28.5px", fontFamily: "Alexandria, sans-serif", fontSize: "18px", fontWeight: "700", lineHeight: "23px", color: "#FFFFFF", textAlign: "left", whiteSpace: "nowrap"}}>29 KWD</div>
-      </div>
-      <div style={{position: "absolute", left: "20px", top: "232px", width: "350px", height: "126px", boxSizing: "border-box", borderRadius: "18px", background: "#1B232B"}}>
-        <div style={{position: "absolute", left: "332px", transform: "translateX(-100%)", top: "17px", fontFamily: "Alexandria, sans-serif", fontSize: "14.2px", fontWeight: "400", lineHeight: "18px", color: "#B9C6C8", textAlign: "right", whiteSpace: "nowrap"}}>6 subjects separately</div>
-        <div style={{position: "absolute", left: "18px", top: "17px", fontFamily: "Alexandria, sans-serif", fontSize: "14.2px", fontWeight: "400", lineHeight: "18px", color: "#B9C6C8", textAlign: "left", whiteSpace: "nowrap"}}>114 KWD</div>
-        <div style={{position: "absolute", left: "332px", transform: "translateX(-100%)", top: "49px", fontFamily: "Alexandria, sans-serif", fontSize: "14.2px", fontWeight: "400", lineHeight: "18px", color: "#B9C6C8", textAlign: "right", whiteSpace: "nowrap"}}>Bundle discount</div>
-        <div style={{position: "absolute", left: "18px", top: "49px", fontFamily: "Alexandria, sans-serif", fontSize: "14.2px", fontWeight: "400", lineHeight: "18px", color: "#35C67F", textAlign: "left", whiteSpace: "nowrap"}}>−85 KWD</div>
-        <div style={{position: "absolute", left: "332px", transform: "translateX(-100%)", top: "84.5px", fontFamily: "Alexandria, sans-serif", fontSize: "18px", fontWeight: "700", lineHeight: "23px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Total</div>
-        <div style={{position: "absolute", left: "18px", top: "84.5px", fontFamily: "Alexandria, sans-serif", fontSize: "18px", fontWeight: "700", lineHeight: "23px", color: "#FFFFFF", textAlign: "left", whiteSpace: "nowrap"}}>29 KWD</div>
-      </div>
-      <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "384.5px", fontFamily: "Alexandria, sans-serif", fontSize: "18px", fontWeight: "700", lineHeight: "23px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Who will pay?</div>
-      <div style={{position: "absolute", left: "20px", top: "418px", width: "350px", height: "92px", boxSizing: "border-box", borderRadius: "18px", background: "#13383A", border: "2px solid #18BDBD"}}>
-        <div style={{position: "absolute", left: "288px", top: "22px", width: "44px", height: "44px", boxSizing: "border-box", borderRadius: "14px", background: "#18BDBD"}}>
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="#1E252E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "10.5px", top: "10.5px", display: "block"}}>
-            <path d="M20.500 3.500L3.500 10.500l7 3 3 7zM10.500 13.500l4-4" />
-          </svg>
-        </div>
-        <div style={{position: "absolute", left: "274px", transform: "translateX(-100%)", top: "15.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>My parent</div>
-        <div style={{position: "absolute", left: "274px", transform: "translateX(-100%)", top: "39.5px", fontFamily: "Alexandria, sans-serif", fontSize: "13px", fontWeight: "400", lineHeight: "17px", color: "#B9C6C8", textAlign: "right", whiteSpace: "nowrap"}}>They get a link and pay in the</div>
-        <div style={{position: "absolute", left: "274px", transform: "translateX(-100%)", top: "58.5px", fontFamily: "Alexandria, sans-serif", fontSize: "13px", fontWeight: "400", lineHeight: "17px", color: "#B9C6C8", textAlign: "right", whiteSpace: "nowrap"}}>browser, no app needed</div>
-        <div style={{position: "absolute", left: "16px", top: "32px", width: "24px", height: "24px", boxSizing: "border-box", borderRadius: "12px", background: "#18BDBD"}}>
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1E252E" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "5px", top: "5px", display: "block"}}>
-            <path d="M5 12.500l4.500 4.500L19 7.500" />
-          </svg>
-        </div>
-      </div>
-      <div style={{position: "absolute", left: "20px", top: "522px", width: "350px", height: "92px", boxSizing: "border-box", borderRadius: "18px", background: "#26313B", border: "1px solid #3A4956"}}>
-        <div style={{position: "absolute", left: "289px", top: "23px", width: "44px", height: "44px", boxSizing: "border-box", borderRadius: "14px", background: "#303D48"}}>
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="#18BDBD" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "10.5px", top: "10.5px", display: "block"}}>
-            <rect x="3" y="5" width="18" height="14" rx="3" />
-            <path d="M3 9.500h18M6.500 14.500h3" />
-          </svg>
-        </div>
-        <div style={{position: "absolute", left: "275px", transform: "translateX(-100%)", top: "16.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>I will pay</div>
-        <div style={{position: "absolute", left: "275px", transform: "translateX(-100%)", top: "40.5px", fontFamily: "Alexandria, sans-serif", fontSize: "13px", fontWeight: "400", lineHeight: "17px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>By card or KNET, right here</div>
-        <div style={{position: "absolute", left: "275px", transform: "translateX(-100%)", top: "59.5px", fontFamily: "Alexandria, sans-serif", fontSize: "13px", fontWeight: "400", lineHeight: "17px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>in the app</div>
-        <div style={{position: "absolute", left: "17px", top: "33px", width: "24px", height: "24px", boxSizing: "border-box", borderRadius: "12px", border: "2px solid #52686A"}} />
-      </div>
-      <div style={{position: "absolute", left: "195px", transform: "translateX(-50%)", top: "715.5px", fontFamily: "Alexandria, sans-serif", fontSize: "13px", fontWeight: "400", lineHeight: "17px", color: "#9DADB0", textAlign: "center", whiteSpace: "nowrap"}}>The link works for 24 hours</div>
-      <div style={{position: "absolute", left: "0px", top: "752px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}}>
-        <div style={{display: "block", color: "#FFFFFF", textDecoration: "none", position: "absolute", left: "20px", top: "18px", width: "350px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#18BDBD"}}>
-          <div style={{position: "absolute", left: "175px", transform: "translateX(-50%)", top: "15.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#1E252E", textAlign: "center", whiteSpace: "nowrap"}}>Send the link</div>
-        </div>
-      </div>
-      <div style={{position: "absolute", left: "0px", top: "0px", width: "390px", height: "844px", boxSizing: "border-box", background: "rgba(10,14,18,0.72)"}} />
       <div style={{position: "absolute", left: "0px", top: "442px", width: "390px", height: "402px", boxSizing: "border-box", borderRadius: "16px 16px 0 0", background: "#2B2B2F"}}>
-        <div style={{position: "absolute", left: "20px", top: "30px", width: "30px", height: "30px", boxSizing: "border-box", borderRadius: "15px", background: "#3A3A3F"}}>
+        <div style={{position: "absolute", left: "20px", top: "30px", width: "30px", height: "30px", boxSizing: "border-box", borderRadius: "15px", background: "#3A3A3F"}} data-go="@back">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#B9B9BF" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "8.5px", top: "8.5px", display: "block"}}>
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>

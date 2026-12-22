@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { SCENARIOS, menuName, resolve, scenarioOf, stateOf, step, type State } from './flows'
-import { exists, idOf } from './registry'
+import { exists, idOf, sheetOf } from './registry'
 import Phone from './Phone'
 
 const START = 'NewPhone'
@@ -26,14 +26,23 @@ export default function App() {
     setNav((n) => {
       if (target === '@back') {
         const prev = n.history.at(-1)
-        if (!prev) return n
-        show(prev)
-        return { ...n, screen: prev, history: n.history.slice(0, -1), direction: idOf(prev) === idOf(n.screen, prev) ? 0 : -1 }
+        const under = sheetOf(n.screen)?.under
+        if (!prev && !under) return n
+        const screen = prev ?? under!
+        show(screen)
+        return { ...n, screen, history: n.history.slice(0, -1), direction: under ? 0 : -1 }
       }
       const { screen, state } = resolve(target, n.state)
       if (!exists(screen)) return n
       if (screen === n.screen) return { ...n, state }
-      const next = step(n.history, n.screen, screen, (a, b) => idOf(a, n.history.at(-1)) === idOf(b, a))
+      if (sheetOf(screen)) { // opens over the current screen
+        show(screen)
+        return { screen, state, history: [...n.history, n.screen], direction: 0 }
+      }
+      // from a sheet we leave the screen under it
+      const sheet = sheetOf(n.screen)
+      const [stack, from] = sheet ? [n.history.slice(0, -1), n.history.at(-1) ?? sheet.under] : [n.history, n.screen]
+      const next = step(stack, from, screen, (a, b) => idOf(a) === idOf(b))
       show(next.screen)
       return { ...next, state }
     })
@@ -98,7 +107,7 @@ export default function App() {
           <button className="menu-btn" aria-label="Scenarios" onClick={() => setMenu((m) => !m)}>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           </button>
-          <Phone name={nav.screen} from={nav.history.at(-1)} direction={nav.direction} onGo={go} />
+          <Phone name={nav.screen} history={nav.history} direction={nav.direction} onGo={go} />
         </main>
       </div>
       {menu && <div className="scrim" onClick={() => setMenu(false)} />}

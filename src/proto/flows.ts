@@ -83,23 +83,20 @@ export function scenarioOf(screen: string) {
   return SCENARIOS.find((s) => s.screens.some(([k]) => k === menuName(screen)))
 }
 
-// Screens behind the tab bar, and sheets drawn together with the screen under them. Both fade in place.
+// Screens behind the tab bar: they fade in place.
 const ROOTS = ['NewGuest', 'NewHome', 'BuyHome', 'NewHomeOne', 'NewHomeAll', 'BuyWait', 'BuyOpen', 'AchStart', 'Achievements', 'LiveFree', 'LiveFreeEmpty', 'Account']
-const SHEETS = ['QStart', 'BuyShare', 'Exit']
-export const isSheet = (screen: string) => SHEETS.includes(screen)
 
 const KEEPS_TAB = /^(Player|PlayerNotes|PlayerQuestions|SubjectClosed|Quizzes|Notes|SubjectPaidClosed|Papers|Solutions)$/
 
 // The next stack of screens and which way it moves: 1 forward, -1 back, 0 in place.
 // A screen that is already in the stack is a step back to it.
 export function step(stack: string[], from: string, to: string, same: (a: string, b: string) => boolean): { screen: string; history: string[]; direction: 1 | -1 | 0 } {
-  if (same(from, to)) return { screen: to, history: to === 'Exit' ? [...stack, from] : stack, direction: 0 }
+  if (same(from, to)) return { screen: to, history: stack, direction: 0 }
   const at = stack.findLastIndex((s) => same(s, to))
   const back = at >= 0
   // a course and a lesson open again on the tab they were left on
   const screen = back && KEEPS_TAB.test(stack[at]) ? stack[at] : to
   const history = back ? stack.slice(0, at) : [...stack, from]
-  if (isSheet(from) || isSheet(to)) return { screen, history, direction: isSheet(from) && !back ? 1 : 0 }
   if (to === 'NewPhone') return { screen, history: [], direction: -1 }
   if (ROOTS.includes(to)) return { screen, history: [], direction: ROOTS.includes(from) ? 0 : back ? -1 : 1 }
   return { screen, history, direction: back ? -1 : 1 }

@@ -1,7 +1,7 @@
+import { AnimatePresence } from 'motion/react'
 import { useEffect, useState, type MouseEvent } from 'react'
-import { Notice, ScreenSwitch, type Direction } from '../ds'
-import { isSheet } from './flows'
-import { entry, idOf, type Generated } from './registry'
+import { Notice, ScreenSwitch, Sheet, type Direction } from '../ds'
+import { entry, idOf, sheetOf, type Generated } from './registry'
 
 const W = 390
 const H = 844
@@ -37,12 +37,15 @@ function Drawn({ screen, height, rise }: { screen: Generated; height: number; ri
   )
 }
 
-type Props = { name: string; from?: string; direction: Direction; onGo: (target: string) => void }
+type Props = { name: string; history: string[]; direction: Direction; onGo: (target: string) => void }
 
-export default function Phone({ name, from, direction, onGo }: Props) {
+export default function Phone({ name, history, direction, onGo }: Props) {
   const { small, scale, height } = useScale()
   const [hint, setHint] = useState(false)
-  const e = entry(name)!
+  const sheet = sheetOf(name)
+  const base = sheet ? history.at(-1) ?? sheet.under : name // the screen under a sheet stays as it was
+  const from = history.at(sheet ? -2 : -1)
+  const e = entry(base)!
 
   const click = (ev: MouseEvent) => {
     const target = ev.target as HTMLElement
@@ -60,10 +63,13 @@ export default function Phone({ name, from, direction, onGo }: Props) {
   return (
     <div className={'phone' + (small ? ' bare' : '')} style={{ width: W * scale, height: height * scale }}>
       <div className={'screen' + (hint ? ' hint' : '')} style={frame} onClick={click}>
-        <ScreenSwitch id={idOf(name, from)} direction={direction} still={!isSheet(name) && !(from && isSheet(from))}
-          notice={name === 'BuyOpen' && <Notice title="Payment received" text="All 6 subjects are open" />}>
+        <ScreenSwitch id={idOf(base)} direction={direction}
+          notice={base === 'BuyOpen' && <Notice title="Payment received" text="All 6 subjects are open" />}>
           {e.kind === 'react' ? e.screen.render({ go: onGo, from }) : <Drawn screen={e.screen} height={height} rise={direction !== -1} />}
         </ScreenSwitch>
+        <AnimatePresence initial={false}>
+          {sheet && <Sheet key={name} label={sheet.label} onClose={() => onGo('@back')}>{sheet.render({ go: onGo })}</Sheet>}
+        </AnimatePresence>
       </div>
     </div>
   )

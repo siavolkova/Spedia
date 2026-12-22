@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 import generated from '../generated/index.js'
-import { SCREENS, type Built } from '../screens'
+import { SCREENS, SHEETS, type Built } from '../screens'
 
 export type Generated = { meta: { height: number; header: number; background: string }; Body: FC; Top: FC; Bottom: FC }
 
@@ -13,10 +13,8 @@ export function entry(name: string): Entry | undefined {
   return g && { kind: 'generated', screen: g }
 }
 
-export const exists = (name: string) => entry(name) !== undefined
+export const exists = (name: string) => name in SHEETS || entry(name) !== undefined
+export const sheetOf = (name: string) => SHEETS[name] as (typeof SHEETS)[string] | undefined
 
 // States of one screen share an id (see src/screens).
-export const idOf = (name: string, from?: string) => {
-  const id = SCREENS[name]?.id ?? name
-  return typeof id === 'function' ? id(from) : id
-}
+export const idOf = (name: string) => SCREENS[name]?.id ?? name
