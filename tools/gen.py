@@ -21,6 +21,7 @@ IMAGES = json.load(open(os.path.join(ROOT, 'design', 'images.json')))
 
 # Targets: a screen name, or a name the app resolves from its state:
 #   @back  previous screen      @home  home for the current purchase state
+#   @up  from a lesson: the quiz result it was opened from, or the course
 #   @course  course page (free or purchased)    @ach  achievements    @live  Live    @account  account
 # "Screen|state" also sets the purchase state: guest, new, waiting, paid.
 TABS = [('Home', '@home'), ('Achievements', '@ach'), ('Live', '@live'), ('Account', '@account')]
@@ -79,7 +80,7 @@ CLOSE = {'QSkip': 'Exit', 'Q': 'Exit', 'QWrong': 'Exit', 'QRight': 'Exit', 'Scor
          'Review': 'Score', 'ReviewAll': 'Score'}
 BACK = {'NewCode': '@back', 'NewStage': '@back', 'NewGrade': '@back', 'NewTrack': '@back', 'NewAccount': '@back',
         'NewAccountFilled': '@back', 'BuyCart': '@back', 'Subject': '@home', 'SubjectClosed': '@home', 'SubjectPaidClosed': '@home', 'SubjectU2': '@home', 'Quizzes': '@home', 'Notes': '@home', 'SubjectPaid': '@home',
-        'Papers': '@home', 'Solutions': '@home', 'Player': '@course', 'QStart': '@course', 'PlayerEnd': '@course', 'Ask': 'Player',
+        'Papers': '@home', 'Solutions': '@home', 'Player': '@up', 'QStart': '@course', 'PlayerEnd': '@course', 'Ask': 'Player',
         'AskNew': 'Player', 'AskSent': 'Player', 'BuyPlan': '@home', 'LiveRequest': '@live', 'LivePrivate': '@live', 'LiveStream': '@live'}
 # Links already drawn on the canvas that lead to old draft screens.
 REMAP = {'PlanSubject': 'BuyPlan', 'BuyCart': 'BuyPlan', 'Subject': 'SubjectClosed', 'SubjectPaid': 'SubjectPaidClosed'}
@@ -274,7 +275,7 @@ def split(screen):
 
 # The header, the tabs and the bottom bar of a course are components (src/screens/Course.tsx).
 # From these boards only the part under the tabs is used: everything below this line.
-# Player also exports Head: its title and the video above the tabs.
+# Player also exports what is above its tabs: Head, the title, and Video.
 TAB_CONTENT = {'Papers': 368, 'Solutions': 368, 'Quizzes': 348, 'Notes': 348, 'Player': 404}
 
 # A sheet drawn over another screen: only the sheet itself is used, its close button goes back.
@@ -371,7 +372,8 @@ def build(name):
            f'export function Top() {{\n  return (\n    <>\n{layer(top, 3)}\n    </>\n  )\n}}\n\n'
            f'export function Bottom() {{\n  return (\n    <>\n{layer(bottom, 3) if bottom else ""}\n    </>\n  )\n}}\n')
     if name == 'Player':
-        src += f'\nexport function Head() {{\n  return (\n    <>\n{layer(above, 3)}\n    </>\n  )\n}}\n'
+        for part, nodes in (('Head', [n for n in above if n.px('top') < 120]), ('Video', [n for n in above if n.px('top') >= 120])):
+            src += f'\nexport function {part}() {{\n  return (\n    <>\n{layer(nodes, 3)}\n    </>\n  )\n}}\n'
     open(os.path.join(OUT, name + '.jsx'), 'w', encoding='utf-8').write(src)
     return h
 

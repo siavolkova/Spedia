@@ -22,8 +22,11 @@ export default function App() {
     if (location.hash.slice(1) !== screen) history.replaceState(null, '', '#' + screen)
   }
 
-  const go = useCallback((target: string) => {
+  const go = useCallback((to: string) => {
     setNav((n) => {
+      const fresh = to.startsWith('+') // opens on top, even if the same screen is already in the stack
+      let target = fresh ? to.slice(1) : to
+      if (target === '@up') target = /^Score/.test(n.history.at(-1) ?? '') ? '@back' : '@course'
       if (target === '@back') {
         const prev = n.history.at(-1)
         const under = sheetOf(n.screen)?.under
@@ -38,6 +41,10 @@ export default function App() {
       if (sheetOf(screen)) { // opens over the current screen
         show(screen)
         return { screen, state, history: [...n.history, n.screen], direction: 0 }
+      }
+      if (fresh) {
+        show(screen)
+        return { screen, state, history: [...n.history, n.screen], direction: 1 }
       }
       // from a sheet we leave the screen under it
       const sheet = sheetOf(n.screen)

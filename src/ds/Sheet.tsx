@@ -4,12 +4,12 @@ import { StatusBar } from './StatusBar'
 import { useMotionTokens } from './motion'
 
 // A sheet over the current screen: the screen dims, the sheet comes from the bottom and goes back down.
-// Put it inside AnimatePresence. A tap outside closes it.
+// The screen under it does not scroll: make it inert while the sheet is open. Put the sheet inside AnimatePresence. A tap outside closes it.
 export function Sheet({ label, onClose, children }: { label: string; onClose?: () => void; children: ReactNode }) {
   const m = useMotionTokens()
   const away = m.reduced ? { opacity: 0 } : { y: '100%' }
   return (
-    <motion.div className="absolute inset-0 z-[4] overflow-hidden font-sans text-ink" exit={{ pointerEvents: 'none' }}>
+    <motion.div className="absolute inset-0 z-[4] touch-none overflow-hidden font-sans text-ink" exit={{ pointerEvents: 'none' }}>
       <motion.div className="absolute inset-0 bg-[rgba(10,14,18,0.72)]" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={m.out(m.reduced ? m.time.fade : m.time.row)} />
       <div className="pointer-events-none absolute inset-x-0 top-0"><StatusBar /></div>
       <motion.div dir="rtl" role="dialog" aria-label={label} className="absolute inset-x-0 bottom-0" initial={away} animate={m.reduced ? { opacity: 1 } : { y: 0 }} exit={away} transition={m.out(m.reduced ? m.time.fade : m.time.sheet)}>

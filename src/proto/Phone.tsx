@@ -63,10 +63,12 @@ export default function Phone({ name, history, direction, onGo }: Props) {
   return (
     <div className={'phone' + (small ? ' bare' : '')} style={{ width: W * scale, height: height * scale }}>
       <div className={'screen' + (hint ? ' hint' : '')} style={frame} onClick={click}>
+        <div className="h-full" inert={!!sheet}>
         <ScreenSwitch id={idOf(base)} direction={direction}
           notice={base === 'BuyOpen' && <Notice title="Payment received" text="All 6 subjects are open" />}>
-          {e.kind === 'react' ? e.screen.render({ go: onGo, from }) : <Drawn screen={e.screen} height={height} rise={direction !== -1} />}
+          {e.kind === 'react' ? e.screen.render({ go: onGo, from, returning: direction === -1 }) : <Drawn screen={e.screen} height={height} rise={direction !== -1} />}
         </ScreenSwitch>
+        </div>
         <AnimatePresence initial={false}>
           {sheet && <Sheet key={name} label={sheet.label} onClose={() => onGo('@back')}>{sheet.render({ go: onGo })}</Sheet>}
         </AnimatePresence>

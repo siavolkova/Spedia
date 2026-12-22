@@ -15,7 +15,7 @@ const ASK = {
     lines: ['What is the unit of force?'],
     answers: ['Joule', 'Newton', 'Watt', 'Pascal'],
     pick: 1, right: 1, title: 'Correct, +10 pts', note: ['One newton gives a mass of 1 kg', 'an acceleration of 1 m/s².'],
-    time: { open: '4:06', picked: '4:06', checked: '4:06' }, go: { picked: 'QLastPicked', checked: 'QRight', next: 'Score', skip: 'Score' }, next: 'See the result',
+    time: { open: '4:06', picked: '4:06', checked: '4:06' }, go: { picked: 'QLastPicked', checked: 'QRight', next: '+Score', skip: '+Score' }, next: 'See the result',
   },
 } as const
 

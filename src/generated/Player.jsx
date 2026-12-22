@@ -105,7 +105,7 @@ export function Bottom() {
 export function Head() {
   return (
     <>
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "348px", top: "75px", display: "block"}} data-go="@course" data-hot>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "348px", top: "75px", display: "block"}} data-go="@up" data-hot>
         <path d="M9 5l7 7-7 7" />
       </svg>
       <div style={{position: "absolute", left: "332px", transform: "translateX(-100%)", top: "61.5px", fontFamily: "Alexandria, sans-serif", fontSize: "18px", fontWeight: "700", lineHeight: "23px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Newton's Laws</div>
@@ -115,6 +115,13 @@ export function Head() {
           <path d="M5 3.500h14v17l-7-4.500-7 4.500zM5 9h14" />
         </svg>
       </div>
+    </>
+  )
+}
+
+export function Video() {
+  return (
+    <>
       <div style={{position: "absolute", left: "0px", top: "120px", width: "390px", height: "220px", boxSizing: "border-box", background: "#0C3A3B"}}>
         <div style={{position: "absolute", left: "163px", top: "78px", width: "64px", height: "64px", boxSizing: "border-box", borderRadius: "32px", background: "#FFFFFF"}}>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#0C3A3B" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "20px", top: "20px", display: "block"}}>
