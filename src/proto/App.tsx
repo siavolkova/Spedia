@@ -32,9 +32,10 @@ export default function App() {
       }
       const { screen, state } = resolve(target, n.state)
       if (!exists(screen)) return n
-      show(screen)
       if (screen === n.screen) return { ...n, state }
-      return { screen, state, ...step(n.history, n.screen, screen, (a, b) => idOf(a, n.history.at(-1)) === idOf(b, a)) }
+      const next = step(n.history, n.screen, screen, (a, b) => idOf(a, n.history.at(-1)) === idOf(b, a))
+      show(next.screen)
+      return { ...next, state }
     })
   }, [])
 

@@ -1,22 +1,11 @@
-import { useState, type FC } from 'react'
+import { useState } from 'react'
 import { Appear, BuyBar, Button, CourseBar, CourseHero, CourseProgress, ExtraCard, FreeLesson, Segmented, Screen, UnitList } from '../ds'
-import generated from '../generated/index.js'
+import { Crop } from './Crop'
 import { units } from './course-data'
 import type { ScreenProps } from './types'
 
 export type CourseTab = 'lessons' | 'practice' | 'materials'
 type Props = ScreenProps & { paid: boolean; tab: CourseTab; open?: number | null }
-
-// What is under the Practice and Materials tabs still comes from the canvas.
-const DRAWN: Record<string, { meta: { height: number }; Body: FC }> = generated
-function Drawn({ name, top }: { name: string; top: number }) {
-  const { meta, Body } = DRAWN[name]
-  return (
-    <div dir="ltr" className="relative -mx-[20px] overflow-hidden" style={{ height: meta.height - 92 - top }}>
-      <div className="absolute left-0 w-[390px]" style={{ top: -top, height: meta.height }}><Body /></div>
-    </div>
-  )
-}
 
 // Course page. The header and the tabs stay in place, the content under them changes.
 // Units start closed; a tap opens one.
@@ -52,7 +41,7 @@ export function Course({ go, paid, tab, open: start = null }: Props) {
               <ExtraCard title="Short quizzes" meta="4 videos · 35 min" icon="question" tone="amber" />
             </div>
           </>
-        ) : <Drawn name={tab === 'practice' ? (paid ? 'Papers' : 'Quizzes') : paid ? 'Solutions' : 'Notes'} top={paid ? 368 : 348} />}
+        ) : <Crop name={tab === 'practice' ? (paid ? 'Papers' : 'Quizzes') : paid ? 'Solutions' : 'Notes'} from={paid ? 368 : 348} />}
       </Appear>
     </Screen>
   )

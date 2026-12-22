@@ -13,6 +13,7 @@ const PATHS = {
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
   clock: (<><circle cx="12" cy="12" r="9" /><path d="M12 7v5.3l3.3 2" /></>),
+  face: <path d="M3 8V6a3 3 0 0 1 3-3h2M16 3h2a3 3 0 0 1 3 3v2M21 16v2a3 3 0 0 1-3 3h-2M8 21H6a3 3 0 0 1-3-3v-2M8.5 9v1.5M15.5 9v1.5M12 9v3.5h-1M8.8 15.5c1.8 1.6 4.6 1.6 6.4 0" />,
   plus: <path d="M12 5v14M5 12h14" />,
   user: (<><circle cx="12" cy="7.5" r="4" /><path d="M7 14.5h10a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6z" /></>),
   mail: (<><rect x="3" y="5" width="18" height="14" rx="3.5" /><path d="M6.5 9l5.5 4 5.5-4" /></>),

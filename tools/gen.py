@@ -34,7 +34,7 @@ NAV = {
     'NewTrack': [('Continue', 'NewAccount')],
     'NewAccount': [('Enter your name', 'NewAccountFilled'), ('Enter email', 'NewAccountFilled'), ("Let's go", 'NewAccountFilled')],
     'NewAccountFilled': [("Let's go", 'NewHome|new')],
-    'NewGuest': [('Sign in', 'NewPhone'), ('Get the bundle', 'NewPhone'), ('*tile', '@course')],
+    'NewGuest': [('Sign up', 'NewPhone'), ('Get the bundle', 'NewPhone'), ('*tile', '@course')],
     'NewHome': [('Get the bundle', 'BuyPlan'), ('*tile', '@course')],
     'BuyHome': [('Get the bundle', 'BuyPlan'), ('*tile', '@course')],
     'NewHomeOne': [('Continue', 'Player'), ('Upgrade', 'BuyPlan'), ('Live now', 'LiveStream'), ('*tile', 'BuyPlan'), ('*tile:Physics', 'SubjectPaidClosed')],
@@ -276,7 +276,13 @@ def split(screen):
 
 # The header, the tabs and the bottom bar of a course are components (src/screens/Course.tsx).
 # From these boards only the part under the tabs is used: everything below this line.
-TAB_CONTENT = {'Papers': 368, 'Solutions': 368, 'Quizzes': 348, 'Notes': 348}
+# Player also exports Head: its title and the video above the tabs.
+TAB_CONTENT = {'Papers': 368, 'Solutions': 368, 'Quizzes': 348, 'Notes': 348, 'Player': 404}
+
+# Wording that differs from the canvas.
+TEXT = {'NewGuest': {'Sign in': 'Sign up'}}
+# Drawn on the canvas, shown by a component: the payment notice slides over the screen (src/ds/Notice.tsx).
+DROP = {'BuyOpen': 'Payment received'}
 
 # Course pages open with every unit collapsed: SubjectClosed and SubjectPaidClosed are made from the
 # expanded screens by taking out the lesson panel of unit 1. A tap on a unit header opens or closes it.
@@ -337,11 +343,17 @@ def build(name):
     screen = parse(COLLAPSED.get(name, name))
     if name in COLLAPSED:
         collapse(screen)
+    if name in DROP:
+        screen.kids = [n for n in screen.kids if not (isinstance(n, Node) and DROP[name] in n.text())]
+    for n in screen.walk():
+        if n.own_text() in TEXT.get(name, {}):
+            n.kids = [TEXT[name][n.own_text()]]
     mark(screen, name)
     if name in HEADS:
         heads(screen, name)
     h, head, top, bottom, body = split(screen)
     if name in TAB_CONTENT:
+        above = [n for n in body if (n.px('top') or 0) < TAB_CONTENT[name] - 48]
         body = [n for n in body if (n.px('top') or 0) > TAB_CONTENT[name]]
     # tab bar: four labels at the bottom of the screen
     tb = [n for n in screen.kids if isinstance(n, Node) and (n.px('top') or 0) >= h - 100 and 'Achievements' in n.text() and 'Home' in n.text()]
@@ -359,6 +371,8 @@ def build(name):
            f'export function Body() {{\n  return (\n    <>\n{layer(body, 3)}\n    </>\n  )\n}}\n\n'
            f'export function Top() {{\n  return (\n    <>\n{layer(top, 3)}\n    </>\n  )\n}}\n\n'
            f'export function Bottom() {{\n  return (\n    <>\n{layer(bottom, 3) if bottom else ""}\n    </>\n  )\n}}\n')
+    if name == 'Player':
+        src += f'\nexport function Head() {{\n  return (\n    <>\n{layer(above, 3)}\n    </>\n  )\n}}\n'
     open(os.path.join(OUT, name + '.jsx'), 'w', encoding='utf-8').write(src)
     return h
 

@@ -1,5 +1,5 @@
 import { useEffect, useState, type MouseEvent } from 'react'
-import { ScreenSwitch, type Direction } from '../ds'
+import { Notice, ScreenSwitch, type Direction } from '../ds'
 import { isSheet } from './flows'
 import { entry, idOf, type Generated } from './registry'
 
@@ -60,7 +60,8 @@ export default function Phone({ name, from, direction, onGo }: Props) {
   return (
     <div className={'phone' + (small ? ' bare' : '')} style={{ width: W * scale, height: height * scale }}>
       <div className={'screen' + (hint ? ' hint' : '')} style={frame} onClick={click}>
-        <ScreenSwitch id={idOf(name, from)} direction={direction} still={!isSheet(name) && !(from && isSheet(from))}>
+        <ScreenSwitch id={idOf(name, from)} direction={direction} still={!isSheet(name) && !(from && isSheet(from))}
+          notice={name === 'BuyOpen' && <Notice title="Payment received" text="All 6 subjects are open" />}>
           {e.kind === 'react' ? e.screen.render({ go: onGo, from }) : <Drawn screen={e.screen} height={height} rise={direction !== -1} />}
         </ScreenSwitch>
       </div>

@@ -1,9 +1,11 @@
 import { createElement, type ComponentType, type ReactElement } from 'react'
 import type { ScreenProps } from './types'
-import { Account, Code, Grade, SignUp, Stage, Track } from './Onboarding'
+import { Account, Code, Grade, Login, SignUp, Stage, Track } from './Onboarding'
 import { Course, type CourseTab } from './Course'
 import { Question, type QuestionStage } from './Quiz'
 import { Result } from './Result'
+import { Lesson } from './Lesson'
+import { Review } from './Review'
 
 // id: names with the same id are states of one screen. Going from one to another keeps the screen
 // in place and only its parts move; between different ids the whole screen changes.
@@ -24,6 +26,8 @@ const exit: Built = { id: (from) => `question-${under(from)[0]}`, render: (p) =>
 export const SCREENS: Record<string, Built> = {
   NewPhone: screen('NewPhone', SignUp, { mode: 'phone' as const }),
   NewUsername: screen('NewUsername', SignUp, { mode: 'username' as const }),
+  Login: screen('Login', Login, { mode: 'phone' as const }),
+  LoginUsername: screen('LoginUsername', Login, { mode: 'username' as const }),
   NewCode: screen('NewCode', Code, {}),
   NewStage: screen('NewStage', Stage, {}),
   NewGrade: screen('NewGrade', Grade, {}),
@@ -39,8 +43,14 @@ export const SCREENS: Record<string, Built> = {
   SubjectPaid: course(true, 'lessons', 0),
   Papers: course(true, 'practice'),
   Solutions: course(true, 'materials'),
+  Player: screen('Player', Lesson, { tab: 'overview' as const }),
+  PlayerNotes: screen('Player', Lesson, { tab: 'notes' as const }),
+  PlayerQuestions: screen('Player', Lesson, { tab: 'questions' as const }),
   ...questions,
   Exit: exit,
   Score: screen('Score', Result, { low: false }),
   ScoreLow: screen('ScoreLow', Result, { low: true }),
+  Review: screen('Review', Review, { tab: 'wrong' as const }),
+  ReviewCorrect: screen('Review', Review, { tab: 'correct' as const }),
+  ReviewAll: screen('Review', Review, { tab: 'all' as const }),
 }

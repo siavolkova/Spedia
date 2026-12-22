@@ -97,15 +97,6 @@ export function Body() {
         </div>
         <div style={{position: "absolute", left: "83.5px", transform: "translateX(-50%)", top: "121px", fontFamily: "Alexandria, sans-serif", fontSize: "17px", fontWeight: "700", lineHeight: "22px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>Islam</div>
       </div>
-      <div style={{position: "absolute", left: "12px", top: "52px", width: "366px", height: "64px", boxSizing: "border-box", borderRadius: "18px", background: "#17382D", border: "1px solid #35C67F", boxShadow: "0 10px 24px rgba(0,0,0,0.45)"}}>
-        <div style={{position: "absolute", left: "315px", top: "13px", width: "36px", height: "36px", boxSizing: "border-box", borderRadius: "18px", background: "#35C67F"}}>
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1E252E" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "9px", top: "9px", display: "block"}}>
-            <path d="M5 12.500l4.500 4.500L19 7.500" />
-          </svg>
-        </div>
-        <div style={{position: "absolute", left: "303px", transform: "translateX(-100%)", top: "11px", fontFamily: "Alexandria, sans-serif", fontSize: "15px", fontWeight: "600", lineHeight: "20px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Payment received</div>
-        <div style={{position: "absolute", left: "303px", transform: "translateX(-100%)", top: "33.5px", fontFamily: "Alexandria, sans-serif", fontSize: "13.2px", fontWeight: "400", lineHeight: "17px", color: "#CFE6DA", textAlign: "right", whiteSpace: "nowrap"}}>All 6 subjects are open</div>
-      </div>
     </>
   )
 }

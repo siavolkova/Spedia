@@ -4,37 +4,6 @@ export const meta = { height: 1068, header: 54, background: "#1E252E" }
 export function Body() {
   return (
     <>
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "348px", top: "75px", display: "block"}} data-go="@course" data-hot>
-        <path d="M9 5l7 7-7 7" />
-      </svg>
-      <div style={{position: "absolute", left: "332px", transform: "translateX(-100%)", top: "61.5px", fontFamily: "Alexandria, sans-serif", fontSize: "18px", fontWeight: "700", lineHeight: "23px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Newton's Laws</div>
-      <div style={{position: "absolute", left: "332px", transform: "translateX(-100%)", top: "88.5px", fontFamily: "Alexandria, sans-serif", fontSize: "13.2px", fontWeight: "400", lineHeight: "17px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>Lesson 7 of 20 · Physics</div>
-      <div style={{position: "absolute", left: "20px", top: "64px", width: "40px", height: "40px", boxSizing: "border-box", borderRadius: "20px", background: "#26313B", border: "1px solid #3A4956"}}>
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "9.5px", top: "9.5px", display: "block"}}>
-          <path d="M5 3.500h14v17l-7-4.500-7 4.500zM5 9h14" />
-        </svg>
-      </div>
-      <div style={{position: "absolute", left: "0px", top: "120px", width: "390px", height: "220px", boxSizing: "border-box", background: "#0C3A3B"}}>
-        <div style={{position: "absolute", left: "163px", top: "78px", width: "64px", height: "64px", boxSizing: "border-box", borderRadius: "32px", background: "#FFFFFF"}}>
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#0C3A3B" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "20px", top: "20px", display: "block"}}>
-            <path d="M8.500 5.500v13l10-6.500z" fill="currentColor" />
-          </svg>
-        </div>
-        <div style={{position: "absolute", left: "20px", top: "188px", fontFamily: "Alexandria, sans-serif", fontSize: "12px", fontWeight: "500", lineHeight: "16px", color: "#FFFFFF", textAlign: "left", whiteSpace: "nowrap"}}>3:24 / 12:05</div>
-        <div style={{position: "absolute", left: "114px", top: "194px", width: "256px", height: "4px", boxSizing: "border-box", borderRadius: "2px", background: "#2F6263"}} />
-        <div style={{position: "absolute", left: "298.3px", top: "194px", width: "71.7px", height: "4px", boxSizing: "border-box", borderRadius: "2px", background: "#18BDBD"}} />
-      </div>
-      <div style={{position: "absolute", left: "20px", top: "356px", width: "350px", height: "48px", boxSizing: "border-box", borderRadius: "16px", background: "#1B232B"}}>
-        <div style={{position: "absolute", left: "232px", top: "4px", width: "114px", height: "40px", boxSizing: "border-box", borderRadius: "12px", background: "#303D48"}}>
-          <div style={{position: "absolute", left: "57px", transform: "translateX(-50%)", top: "10.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.5px", fontWeight: "600", lineHeight: "19px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>Overview</div>
-        </div>
-        <div style={{position: "absolute", left: "118px", top: "4px", width: "114px", height: "40px", boxSizing: "border-box", borderRadius: "12px", background: "transparent"}}>
-          <div style={{position: "absolute", left: "57px", transform: "translateX(-50%)", top: "10.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.5px", fontWeight: "400", lineHeight: "19px", color: "#9DADB0", textAlign: "center", whiteSpace: "nowrap"}}>Notes</div>
-        </div>
-        <div style={{position: "absolute", left: "4px", top: "4px", width: "114px", height: "40px", boxSizing: "border-box", borderRadius: "12px", background: "transparent"}}>
-          <div style={{position: "absolute", left: "57px", transform: "translateX(-50%)", top: "10.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.5px", fontWeight: "400", lineHeight: "19px", color: "#9DADB0", textAlign: "center", whiteSpace: "nowrap"}}>Questions</div>
-        </div>
-      </div>
       <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "424.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.8px", fontWeight: "400", lineHeight: "19px", color: "#D5DDE0", textAlign: "right", whiteSpace: "nowrap"}}>We explain Newton's three laws of motion</div>
       <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "447.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.8px", fontWeight: "400", lineHeight: "19px", color: "#D5DDE0", textAlign: "right", whiteSpace: "nowrap"}}>with everyday examples and link them</div>
       <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "470.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.8px", fontWeight: "400", lineHeight: "19px", color: "#D5DDE0", textAlign: "right", whiteSpace: "nowrap"}}>to exam problems.</div>
@@ -128,6 +97,33 @@ export function Bottom() {
         <div style={{position: "absolute", left: "20px", top: "18px", width: "350px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#18BDBD"}}>
           <div style={{position: "absolute", left: "175px", transform: "translateX(-50%)", top: "15.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#1E252E", textAlign: "center", whiteSpace: "nowrap"}}>Next lesson</div>
         </div>
+      </div>
+    </>
+  )
+}
+
+export function Head() {
+  return (
+    <>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "348px", top: "75px", display: "block"}} data-go="@course" data-hot>
+        <path d="M9 5l7 7-7 7" />
+      </svg>
+      <div style={{position: "absolute", left: "332px", transform: "translateX(-100%)", top: "61.5px", fontFamily: "Alexandria, sans-serif", fontSize: "18px", fontWeight: "700", lineHeight: "23px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Newton's Laws</div>
+      <div style={{position: "absolute", left: "332px", transform: "translateX(-100%)", top: "88.5px", fontFamily: "Alexandria, sans-serif", fontSize: "13.2px", fontWeight: "400", lineHeight: "17px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>Lesson 7 of 20 · Physics</div>
+      <div style={{position: "absolute", left: "20px", top: "64px", width: "40px", height: "40px", boxSizing: "border-box", borderRadius: "20px", background: "#26313B", border: "1px solid #3A4956"}}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "9.5px", top: "9.5px", display: "block"}}>
+          <path d="M5 3.500h14v17l-7-4.500-7 4.500zM5 9h14" />
+        </svg>
+      </div>
+      <div style={{position: "absolute", left: "0px", top: "120px", width: "390px", height: "220px", boxSizing: "border-box", background: "#0C3A3B"}}>
+        <div style={{position: "absolute", left: "163px", top: "78px", width: "64px", height: "64px", boxSizing: "border-box", borderRadius: "32px", background: "#FFFFFF"}}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#0C3A3B" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "20px", top: "20px", display: "block"}}>
+            <path d="M8.500 5.500v13l10-6.500z" fill="currentColor" />
+          </svg>
+        </div>
+        <div style={{position: "absolute", left: "20px", top: "188px", fontFamily: "Alexandria, sans-serif", fontSize: "12px", fontWeight: "500", lineHeight: "16px", color: "#FFFFFF", textAlign: "left", whiteSpace: "nowrap"}}>3:24 / 12:05</div>
+        <div style={{position: "absolute", left: "114px", top: "194px", width: "256px", height: "4px", boxSizing: "border-box", borderRadius: "2px", background: "#2F6263"}} />
+        <div style={{position: "absolute", left: "298.3px", top: "194px", width: "71.7px", height: "4px", boxSizing: "border-box", borderRadius: "2px", background: "#18BDBD"}} />
       </div>
     </>
   )
