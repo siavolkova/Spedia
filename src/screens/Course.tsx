@@ -29,7 +29,7 @@ export function Course({ go, paid, tab, open: start = null }: Props) {
         <Segmented aria-label="Course" value={tab} onChange={(v) => v !== tab && go(v === 'lessons' ? '@course' : `@${v}`)}
           options={[{ value: 'lessons', label: 'Lessons' }, { value: 'practice', label: 'Practice' }, { value: 'materials', label: 'Materials' }]} />
       </div>
-      <Appear key={tab} y={0} ms={180}>
+      <Appear key={tab} y={0} time="tab">
         {tab === 'lessons' ? (
           <>
             <div className="mt-[16px]">

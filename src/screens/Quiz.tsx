@@ -71,10 +71,10 @@ export function Question({ go, from, n, stage, leaving = false }: Props) {
       <AnimatePresence initial={false}>
         {leaving && (
           <motion.div key="leave" dir="rtl" className="absolute inset-0 overflow-hidden font-sans text-ink" exit={{ opacity: 1 }}>
-            <motion.div className="absolute inset-0 bg-[rgba(10,14,18,0.72)]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={m.out(m.reduced ? 120 : 200)} />
+            <motion.div className="absolute inset-0 bg-[rgba(10,14,18,0.72)]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={m.out(m.reduced ? m.time.fade : m.time.row)} />
             <div className="absolute inset-x-0 top-0"><StatusBar /></div>
             <motion.div role="dialog" aria-label="Leave the quiz?" className="absolute inset-x-0 bottom-0 h-[292px] rounded-t-[24px] bg-surface px-[20px]"
-              initial={m.reduced ? { opacity: 0 } : { y: '100%' }} animate={m.reduced ? { opacity: 1 } : { y: 0 }} exit={m.reduced ? { opacity: 0 } : { y: '100%' }} transition={m.out(m.reduced ? 120 : 280)}>
+              initial={m.reduced ? { opacity: 0 } : { y: '100%' }} animate={m.reduced ? { opacity: 1 } : { y: 0 }} exit={m.reduced ? { opacity: 0 } : { y: '100%' }} transition={m.out(m.reduced ? m.time.fade : m.time.sheet)}>
               <span className="mx-auto mt-[10px] block h-[4px] w-[40px] rounded-[2px] bg-[#4F6470]" />
               <bdi className="mt-[16.5px] block text-[21px] leading-[27px] font-bold">Leave the quiz?</bdi>
               <p className="m-0 mt-[8px] text-[14.5px] leading-[22px] text-soft"><bdi className="block">Your 2 answers will not be saved,</bdi><bdi className="block">next time you start from question 1.</bdi></p>

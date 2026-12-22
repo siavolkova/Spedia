@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { Icon, type IconName } from './Icon'
-import { Appear, TIME, useCount, useMotionTokens } from './motion'
+import { Appear, useCount, useMotionTokens } from './motion'
 
 // Top bar of a course: back on the right, the semester on the left, a line under it.
 export function CourseBar({ semester, onBack }: { semester: string; onBack?: () => void }) {
@@ -45,7 +45,8 @@ export function FreeLesson({ title, lesson, onWatch }: { title: string; lesson: 
 
 // After purchase: how much is done and what comes next.
 export function CourseProgress({ done, total, next }: { done: number; total: number; next: string }) {
-  const pct = useCount(Math.round((done / total) * 100), TIME.bar, 200)
+  const m = useMotionTokens()
+  const pct = useCount(Math.round((done / total) * 100), m.time.bar, 200)
   return (
     <div className="flex h-[92px] flex-col rounded-card bg-teal-deep px-[16px] pt-[14px]">
       <div className="flex justify-between text-[15px] leading-[20px] font-semibold">
@@ -116,7 +117,7 @@ function UnitHeader({ n, unit, open, onToggle, line }: { n: number; unit: Unit; 
         <bdi className="text-[15.8px] leading-[21px] font-bold">{unit.title}</bdi>
         <bdi className="text-[12.8px] leading-[17px] text-muted">{unit.meta}</bdi>
       </span>
-      <motion.span initial={false} animate={{ rotate: open ? 180 : 0 }} transition={m.reduced ? { duration: 0 } : m.out(300)}><Icon name="down" size={16} /></motion.span>
+      <motion.span initial={false} animate={{ rotate: open ? 180 : 0 }} transition={m.reduced ? { duration: 0 } : m.out(m.time.open)}><Icon name="down" size={16} /></motion.span>
     </button>
   )
 }
@@ -135,14 +136,14 @@ export function UnitList({ units, open, onToggle, onLesson, onTest }: UnitsProps
             <UnitHeader n={i + 1} unit={u} open={isOpen} onToggle={() => onToggle(i)} line={i > 0 && open !== i - 1} />
             <AnimatePresence initial={false}>
               {isOpen && (
-                <motion.div className="overflow-hidden" initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} transition={m.reduced ? { duration: 0 } : m.out(300)}>
+                <motion.div className="overflow-hidden" initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} transition={m.reduced ? { duration: 0 } : m.out(m.time.open)}>
                   <div className="rounded-[14px] bg-[#182028]">
                     {u.lessons!.map((l, n) => (
-                      <Appear key={l.title} index={n} step={30} y={8} ms={200} delay={60} className="relative after:absolute after:inset-x-[15px] after:bottom-0 after:h-px after:bg-line">
+                      <Appear key={l.title} index={n} step={30} y={8} time="row" delay={60} className="relative after:absolute after:inset-x-[15px] after:bottom-0 after:h-px after:bg-line">
                         <LessonRow lesson={l} onOpen={() => onLesson?.(l)} />
                       </Appear>
                     ))}
-                    <Appear index={u.lessons!.length} step={30} y={8} ms={200} delay={60}><UnitTest locked={!!u.testLocked} onOpen={onTest} /></Appear>
+                    <Appear index={u.lessons!.length} step={30} y={8} time="row" delay={60}><UnitTest locked={!!u.testLocked} onOpen={onTest} /></Appear>
                   </div>
                 </motion.div>
               )}

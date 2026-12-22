@@ -106,7 +106,7 @@ function Tabs() {
       <div className="px-[20px] pt-[20px]">
         <Segmented aria-label="Course" value={tab} onChange={setTab} options={[{ value: 'lessons', label: 'Lessons' }, { value: 'practice', label: 'Practice' }, { value: 'materials', label: 'Materials' }]} />
       </div>
-      <Appear key={tab} y={0} ms={180}>
+      <Appear key={tab} y={0} time="tab">
         <div className="relative h-[400px] overflow-hidden" dir="ltr"><div className="absolute left-0 h-[1000px] w-[390px]" style={{ top: -370 }}><Body /></div></div>
       </Appear>
     </>

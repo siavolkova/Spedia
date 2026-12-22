@@ -6,26 +6,45 @@ export const EASE = {
   out: [0.22, 1, 0.36, 1] as const,     // something appears or fills
   inOut: [0.65, 0, 0.35, 1] as const,   // something moves from one place to another
 }
-export const TIME = { fade: 120, press: 100, release: 180, card: 280, screen: 260, screenOut: 160, step: 320, bar: 700, ring: 900 }
+// Milliseconds.
+export const TIME = {
+  press: 100, release: 180,        // a card under the finger
+  fade: 120,                       // everything, when motion is reduced
+  answer: 160, mark: 220, shake: 240, note: 280, // answer in a quiz: fill, check, wrong answer, explanation
+  tab: 180, row: 200, text: 240, card: 280,      // content that appears: tab, list row, words, card
+  screen: 260, screenOut: 160,     // the new screen, the old one
+  open: 300,                       // a unit opens or closes
+  step: 320,                       // onboarding progress
+  notice: 360, noticeOut: 260,     // notice from the top
+  sheet: 280,                      // sheet from the bottom
+  bar: 700, ring: 900,             // course progress, quiz result
+}
+export type Time = keyof typeof TIME
+export type Ease = keyof typeof EASE | 'linear'
+// The selected plate of a segmented control.
+export const SPRING = { stiffness: 420, damping: 34 }
 
-type Settings = { slow: number; reduced?: boolean }
-const Ctx = createContext<Settings>({ slow: 1 })
+type Settings = { slow?: number; reduced?: boolean; time?: Partial<Record<Time, number>>; ease?: Ease; spring?: typeof SPRING }
+const Ctx = createContext<Settings>({})
 
-// slow: 2 plays everything twice as slowly. reduced: overrides the system setting. Both are for demos and stories.
-export function MotionSettings({ slow, reduced, children }: Settings & { children: ReactNode }) {
-  return <Ctx.Provider value={{ slow, reduced }}>{children}</Ctx.Provider>
+// For demos and stories. slow: 2 plays everything twice as slowly; reduced overrides the system setting;
+// time, ease and spring replace the tokens.
+export function MotionSettings({ children, ...settings }: Settings & { children: ReactNode }) {
+  return <Ctx.Provider value={settings}>{children}</Ctx.Provider>
 }
 
 export function useMotionTokens() {
   const system = useReducedMotion()
-  const { slow, reduced } = useContext(Ctx)
+  const { slow = 1, reduced, time, ease, spring = SPRING } = useContext(Ctx)
+  const curve = (own: keyof typeof EASE) => (ease === 'linear' ? 'linear' as const : EASE[ease ?? own])
   const s = (ms: number) => (ms * slow) / 1000
   return {
     reduced: reduced ?? !!system,
     s,
-    out: (ms: number, delay = 0) => ({ duration: s(ms), delay: s(delay), ease: EASE.out }),
-    inOut: (ms: number, delay = 0) => ({ duration: s(ms), delay: s(delay), ease: EASE.inOut }),
-    spring: { type: 'spring' as const, stiffness: 420 / (slow * slow), damping: 34 / slow },
+    time: { ...TIME, ...time },
+    out: (ms: number, delay = 0) => ({ duration: s(ms), delay: s(delay), ease: curve('out') }),
+    inOut: (ms: number, delay = 0) => ({ duration: s(ms), delay: s(delay), ease: curve('inOut') }),
+    spring: { type: 'spring' as const, stiffness: spring.stiffness / (slow * slow), damping: spring.damping / slow },
   }
 }
 
@@ -45,11 +64,11 @@ export function useCount(to: number, ms: number, delay = 0) {
 }
 
 // Content that rises into place. index: position in a list; after the sixth item the delay stops growing.
-export function Appear({ index = 0, step = 40, y = 12, ms = TIME.card, delay = 0, className, children }: { index?: number; step?: number; y?: number; ms?: number; delay?: number; className?: string; children: ReactNode }) {
+export function Appear({ index = 0, step = 40, y = 12, time = 'card', delay = 0, className, children }: { index?: number; step?: number; y?: number; time?: Time; delay?: number; className?: string; children: ReactNode }) {
   const m = useMotionTokens()
   return (
     <motion.div className={className} initial={{ opacity: 0, y: m.reduced ? 0 : y }} animate={{ opacity: 1, y: 0 }}
-      transition={m.reduced ? { duration: m.s(TIME.fade) } : m.out(ms, delay + Math.min(index, 5) * step)}>
+      transition={m.reduced ? { duration: m.s(m.time.fade) } : m.out(m.time[time], delay + Math.min(index, 5) * step)}>
       {children}
     </motion.div>
   )
@@ -58,19 +77,19 @@ export function Appear({ index = 0, step = 40, y = 12, ms = TIME.card, delay = 0
 // A card gives a little under the finger.
 export function usePress() {
   const m = useMotionTokens()
-  return m.reduced ? {} : { whileTap: { scale: 0.98, transition: m.out(TIME.press) }, transition: m.out(TIME.release) }
+  return m.reduced ? {} : { whileTap: { scale: 0.98, transition: m.out(m.time.press) }, transition: m.out(m.time.release) }
 }
 
 // Check mark or cross that draws itself.
-export function DrawnMark({ kind, size, stroke, color, ms = 220, delay = 0 }: { kind: 'check' | 'cross'; size: number; stroke: number; color: string; ms?: number; delay?: number }) {
+export function DrawnMark({ kind, size, stroke, color, delay = 0 }: { kind: 'check' | 'cross'; size: number; stroke: number; color: string; delay?: number }) {
   const m = useMotionTokens()
   const lines = kind === 'check' ? ['M5 12.5l4.5 4.5L19 7.5'] : ['M6 6l12 12', 'M18 6L6 18']
-  const each = ms / lines.length
+  const each = m.time.mark / lines.length
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', flex: 'none' }}>
       {lines.map((d, i) => (
         <motion.path key={d} d={d} initial={m.reduced ? { opacity: 0 } : { pathLength: 0, opacity: 0 }} animate={m.reduced ? { opacity: 1 } : { pathLength: 1, opacity: 1 }}
-          transition={m.reduced ? { duration: m.s(TIME.fade) } : { pathLength: m.out(each, delay + i * each), opacity: { duration: 0.001, delay: m.s(delay + i * each) } }} />
+          transition={m.reduced ? { duration: m.s(m.time.fade) } : { pathLength: m.out(each, delay + i * each), opacity: { duration: 0.001, delay: m.s(delay + i * each) } }} />
       ))}
     </svg>
   )

@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { useContext, useEffect, useState } from 'react'
 import { Icon } from './Icon'
-import { TIME, useMotionTokens } from './motion'
+import { useMotionTokens } from './motion'
 import { LastStep } from './ScreenSwitch'
 
 type Props = { step: number; of: number; onBack?: () => void }
@@ -30,7 +30,7 @@ export function Progress({ step, of, className = '' }: { step: number; of: numbe
       {Array.from({ length: of }, (_, i) => (
         <span key={i} className="h-[4px] flex-1 overflow-hidden rounded-[2px] bg-line">
           <motion.span className="block h-full rounded-[2px] bg-teal" initial={{ width: i < from ? '100%' : '0%' }} animate={{ width: i < step ? '100%' : '0%' }}
-            transition={m.reduced ? { duration: 0 } : m.inOut(TIME.step)} />
+            transition={m.reduced ? { duration: 0 } : m.inOut(m.time.step)} />
         </span>
       ))}
     </div>

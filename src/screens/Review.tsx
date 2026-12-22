@@ -59,7 +59,7 @@ export function Review({ go, tab }: ScreenProps & { tab: ReviewTab }) {
         <Segmented aria-label="Answers" value={tab} onChange={(v) => v !== tab && go(NAME[v])}
           options={[{ value: 'wrong', label: 'Wrong · 1' }, { value: 'correct', label: 'Correct · 4' }, { value: 'all', label: 'All · 5' }]} />
       </div>
-      <Appear key={tab} y={0} ms={180} className="mt-[16px] flex flex-col gap-[12px]">
+      <Appear key={tab} y={0} time="tab" className="mt-[16px] flex flex-col gap-[12px]">
         {items.flatMap((i) => [<Card key={i.n} {...i} />, i.right && <Video key="video" />])}
       </Appear>
     </Screen>

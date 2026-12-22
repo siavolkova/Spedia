@@ -20,7 +20,7 @@ export function Segmented<T extends string>({ options, value, onChange, ...rest 
         const on = o.value === value
         return (
           <button key={o.value} role="radio" aria-checked={on} onClick={() => onChange(o.value)}
-            className={`relative flex-1 rounded-segment t-label transition-colors ${on ? 'font-semibold text-ink' : 'text-muted'}`} style={{ transitionDuration: `${m.s(180)}s` }}>
+            className={`relative flex-1 rounded-segment t-label transition-colors ${on ? 'font-semibold text-ink' : 'text-muted'}`} style={{ transitionDuration: `${m.s(m.time.tab)}s` }}>
             <bdi>{o.label}</bdi>
           </button>
         )

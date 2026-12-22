@@ -21,7 +21,8 @@ npm run storybook    # design system
 ## How it is made
 
 - `src/ds/` is the design system: tokens in `src/styles.css` (`@theme`), components in TypeScript, laid out right to left with logical properties. Stories are in `src/stories/`.
-- `src/screens/` holds screens built from those components (sign-up and onboarding, the course page).
+- Motion: times and curves are tokens in `src/ds/motion.tsx`, with a reduced motion version of every animation. Storybook has a story for each one with duration and easing controls.
+- `src/screens/` holds screens built from those components (sign-up, log in and onboarding, the course page, the lesson, the quiz and its result).
 - The other screens still come from the design canvas: `design/boards/` is a snapshot, `tools/gen.py` turns it into `src/generated/`. They are replaced block by block.
 - `src/proto/` is the page around the phone: scenarios, navigation and purchase state (guest, nothing bought, waiting for the parent, paid).
 

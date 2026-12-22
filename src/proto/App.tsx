@@ -61,8 +61,8 @@ export default function App() {
       <header className="top">
         <a className="home" href="https://volkova.website/">Anastasia Volkova</a>
         <nav>
-          <a className="pill" href="https://github.com/siavolkova/Spedia">GitHub</a>
-          <a className="pill" href="storybook/">Storybook</a>
+          <a className="pill" href="https://github.com/siavolkova/Spedia" target="_blank" rel="noopener">GitHub</a>
+          <a className="pill" href="storybook/" target="_blank" rel="noopener">Storybook</a>
           <a className="pill pri" href="https://volkova.website/spedia.html">Case study</a>
         </nav>
       </header>

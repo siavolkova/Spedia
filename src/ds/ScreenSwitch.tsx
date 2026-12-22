@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { createContext, useRef, type ReactNode } from 'react'
 import { StatusBar } from './StatusBar'
-import { TIME, useMotionTokens } from './motion'
+import { useMotionTokens } from './motion'
 
 // The onboarding step shown last, so the next screen knows which progress segment has changed.
 export const LastStep = createContext<{ current: number } | null>(null)
@@ -17,10 +17,10 @@ export function ScreenSwitch({ id, direction, still = true, notice, children }: 
   const shift = m.reduced ? 0 : 24
   const variants = {
     enter: (d: number) => ({ opacity: 0, x: -d * shift, zIndex: 1 }),
-    here: { opacity: 1, x: 0, zIndex: 1, transition: m.reduced ? { duration: m.s(TIME.fade) } : m.out(TIME.screen) },
+    here: { opacity: 1, x: 0, zIndex: 1, transition: m.reduced ? { duration: m.s(m.time.fade) } : m.out(m.time.screen) },
     leave: (d: number) => ({
       opacity: d === 0 ? 0.999 : 0, x: d * shift, zIndex: 0, pointerEvents: 'none' as const,
-      transition: { ...(m.reduced ? { duration: m.s(TIME.fade) } : m.out(d === 0 ? TIME.screen : TIME.screenOut)), zIndex: { duration: 0 } },
+      transition: { ...(m.reduced ? { duration: m.s(m.time.fade) } : m.out(d === 0 ? m.time.screen : m.time.screenOut)), zIndex: { duration: 0 } },
     }),
   }
   return (

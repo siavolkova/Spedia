@@ -15,7 +15,7 @@ export function Lesson({ go, tab }: ScreenProps & { tab: LessonTab }) {
         <Segmented aria-label="Lesson" value={tab} onChange={(v) => v !== tab && go(NAME[v])}
           options={[{ value: 'overview', label: 'Overview' }, { value: 'notes', label: 'Notes' }, { value: 'questions', label: 'Questions' }]} />
       </div>
-      <Appear key={tab} y={0} ms={180}>
+      <Appear key={tab} y={0} time="tab">
         {tab === 'overview' && <Crop name="Player" from={404} />}
         {tab === 'notes' && <div className="pt-[16px] pb-[20px]"><Crop name="Solutions" from={416} to={688} /></div>}
         {tab === 'questions' && (

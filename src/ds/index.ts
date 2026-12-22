@@ -12,4 +12,4 @@ export { QuizBar, ResultRing, ResultSummary, AnswerOption, AnswerNote, type Answ
 export { Notice } from './Notice'
 export { SubjectTile } from './SubjectTile'
 export { ScreenSwitch, type Direction } from './ScreenSwitch'
-export { MotionSettings, Appear, DrawnMark, useMotionTokens, useCount, usePress, EASE, TIME } from './motion'
+export { MotionSettings, Appear, DrawnMark, useMotionTokens, useCount, usePress, EASE, TIME, SPRING, type Ease, type Time } from './motion'

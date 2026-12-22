@@ -2,7 +2,7 @@ import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Icon } from './Icon'
-import { Appear, DrawnMark, TIME, useCount, useMotionTokens } from './motion'
+import { Appear, DrawnMark, useCount, useMotionTokens } from './motion'
 
 // Top of a quiz: time left on the right, close on the left.
 export function QuizBar({ title, time, onClose }: { title: string; time?: string; onClose?: () => void }) {
@@ -23,7 +23,8 @@ const R = 62
 
 // Result of a quiz: the ring fills and the number counts along with it. Green from 60%, amber below.
 export function ResultRing({ value, total }: { value: number; total: number }) {
-  const now = useCount(value, TIME.ring, 150)
+  const m = useMotionTokens()
+  const now = useCount(value, m.time.ring, 150)
   const len = 2 * Math.PI * R
   const part = now / total
   return (
@@ -55,15 +56,16 @@ type SummaryProps = { value: number; total: number; title: string; sub: string; 
 
 // Top of the result screen: the ring first, then the words and the numbers one after another.
 export function ResultSummary({ value, total, title, sub, time, points }: SummaryProps) {
-  const at = 150 + TIME.ring - 250
+  const m = useMotionTokens()
+  const at = 150 + m.time.ring - 250
   return (
     <div className="flex flex-col items-center">
       <ResultRing value={value} total={total} />
-      <Appear ms={240} delay={at} y={8} className="mt-[16.5px]"><bdi className="block !text-center text-[21px] leading-[27px] font-bold">{title}</bdi></Appear>
-      <Appear ms={240} delay={at + 60} y={8} className="mt-[6px]"><bdi className="block !text-center t-label text-muted">{sub}</bdi></Appear>
+      <Appear time="text" delay={at} y={8} className="mt-[16.5px]"><bdi className="block !text-center text-[21px] leading-[27px] font-bold">{title}</bdi></Appear>
+      <Appear time="text" delay={at + 60} y={8} className="mt-[6px]"><bdi className="block !text-center t-label text-muted">{sub}</bdi></Appear>
       <div className="mt-[15.5px] flex w-full gap-[10px]">
-        <Appear ms={240} delay={at + 120} y={8} className="flex flex-1"><Stat value={time} label="Time" /></Appear>
-        <Appear ms={240} delay={at + 180} y={8} className="flex flex-1"><Stat value={points} label="Earned" teal /></Appear>
+        <Appear time="text" delay={at + 120} y={8} className="flex flex-1"><Stat value={time} label="Time" /></Appear>
+        <Appear time="text" delay={at + 180} y={8} className="flex flex-1"><Stat value={points} label="Earned" teal /></Appear>
       </div>
     </div>
   )
@@ -88,10 +90,10 @@ export function AnswerOption({ letter, text, state: next, delay = 0, onSelect, d
   }, [next]) // eslint-disable-line react-hooks/exhaustive-deps
   const k = LOOK[state]
   const on = state !== 'idle'
-  const css = { transitionProperty: 'background-color, box-shadow, color', transitionDuration: `${m.s(160)}s`, transitionTimingFunction: 'ease-out' }
+  const css = { transitionProperty: 'background-color, box-shadow, color', transitionDuration: `${m.s(m.time.answer)}s`, transitionTimingFunction: 'ease-out' }
   return (
     <motion.button role="radio" aria-checked={on} disabled={disabled} onClick={onSelect}
-      animate={{ x: state === 'wrong' && !m.reduced ? [0, -4, 4, -3, 2, 0] : 0 }} transition={{ duration: m.s(240), ease: 'easeInOut' }}
+      animate={{ x: state === 'wrong' && !m.reduced ? [0, -4, 4, -3, 2, 0] : 0 }} transition={{ duration: m.s(m.time.shake), ease: 'easeInOut' }}
       className="flex h-[60px] w-full items-center gap-[14px] rounded-field ps-[15px] pe-[12.5px] text-right disabled:cursor-default"
       style={{ ...css, background: k.bg, boxShadow: `inset 0 0 0 ${k.w}px ${k.line}` }}>
       <span className="grid size-[32px] flex-none place-items-center rounded-full t-label font-semibold" style={{ ...css, background: k.badge, color: on ? 'var(--color-on-teal)' : 'var(--color-ink)' }}>{letter}</span>
@@ -105,7 +107,7 @@ export function AnswerOption({ letter, text, state: next, delay = 0, onSelect, d
 // Why the answer is right. Rises from below after the marks.
 export function AnswerNote({ right, title, children, delay = 0 }: { right: boolean; title: string; children: ReactNode; delay?: number }) {
   return (
-    <Appear y={20} ms={280} delay={delay}>
+    <Appear y={20} time="note" delay={delay}>
       <div role="status" className={`rounded-card px-[16px] pt-[13.5px] pb-[20px] ${right ? 'bg-green-deep text-[#D3E4DC]' : 'bg-red-deep text-[#E6DADB]'}`}>
         <bdi className={`block t-item ${right ? 'text-green' : 'text-red'}`}>{title}</bdi>
         <bdi className="mt-[7px] block text-[14px] leading-[21px]">{children}</bdi>
