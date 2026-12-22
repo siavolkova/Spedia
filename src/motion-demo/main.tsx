@@ -74,8 +74,7 @@ function Quiz({ kind }: { kind: 'right' | 'wrong' }) {
 
 const FLOW = ['NewStage', 'NewGrade', 'NewTrack', 'NewAccountFilled']
 function Flow({ at, dir, go }: { at: number; dir: 1 | -1; go: (d: 1 | -1) => void }) {
-  const S = SCREENS[FLOW[at]]
-  return <ScreenSwitch id={FLOW[at]} direction={dir}><S go={(t) => go(t === '@back' ? -1 : 1)} /></ScreenSwitch>
+  return <ScreenSwitch id={FLOW[at]} direction={dir}>{SCREENS[FLOW[at]].render({ go: (t) => go(t === '@back' ? -1 : 1) })}</ScreenSwitch>
 }
 function FlowItem() {
   const [nav, setNav] = useState<{ at: number; dir: 1 | -1 }>({ at: 0, dir: 1 })

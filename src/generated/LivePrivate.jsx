@@ -36,7 +36,7 @@ export function Body() {
         <div style={{position: "absolute", left: "333px", transform: "translateX(-100%)", top: "78.5px", fontFamily: "Alexandria, sans-serif", fontSize: "12.8px", fontWeight: "400", lineHeight: "17px", color: "#F2C46B", textAlign: "right", whiteSpace: "nowrap"}}>Looking for a teacher, we answer within 24 hours</div>
       </div>
       <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "551px", fontFamily: "Alexandria, sans-serif", fontSize: "17px", fontWeight: "700", lineHeight: "22px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Past</div>
-      <div style={{position: "absolute", left: "20px", top: "584px", width: "350px", height: "80px", boxSizing: "border-box", borderRadius: "20px", background: "#26313B", border: "1px solid #3A4956"}} data-go="LiveRequest">
+      <div style={{position: "absolute", left: "20px", top: "584px", width: "350px", height: "80px", boxSizing: "border-box", borderRadius: "20px", background: "#26313B", border: "1px solid #3A4956"}} data-go="LiveRequest" data-card>
         <div style={{position: "absolute", left: "285px", top: "15px", width: "48px", height: "48px", boxSizing: "border-box", borderRadius: "14px", background: "#E3F2EF"}}>
           <img src="img/chemistry.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "38px", height: "38px", objectFit: "contain"}} />
         </div>
@@ -46,7 +46,7 @@ export function Body() {
           <div style={{position: "absolute", left: "51px", transform: "translateX(-50%)", top: "8px", fontFamily: "Alexandria, sans-serif", fontSize: "13.5px", fontWeight: "600", lineHeight: "18px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>Book again</div>
         </div>
       </div>
-      <div style={{position: "absolute", left: "0px", top: "752px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="LiveRequest">
+      <div style={{position: "absolute", left: "0px", top: "752px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="LiveRequest" data-card>
         <div style={{display: "block", color: "#FFFFFF", textDecoration: "none", position: "absolute", left: "20px", top: "18px", width: "350px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#26313B", border: "1px solid #3A4956"}} data-go="LiveRequest">
           <div style={{position: "absolute", left: "174px", transform: "translateX(-50%)", top: "14.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>New request</div>
         </div>

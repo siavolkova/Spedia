@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import { SCENARIOS, resolve, scenarioOf, stateOf, type State } from './flows'
-import { exists } from './registry'
+import { SCENARIOS, menuName, resolve, scenarioOf, stateOf, step, type State } from './flows'
+import { exists, idOf } from './registry'
 import Phone from './Phone'
 
 const START = 'NewPhone'
@@ -9,12 +9,12 @@ const fromHash = () => {
   return exists(name) ? name : START
 }
 
-type Nav = { screen: string; state: State; history: string[] }
+type Nav = { screen: string; state: State; history: string[]; direction: 1 | -1 | 0 }
 
 export default function App() {
   const [nav, setNav] = useState<Nav>(() => {
     const screen = fromHash()
-    return { screen, state: stateOf(screen), history: [] }
+    return { screen, state: stateOf(screen), history: [], direction: 0 }
   })
   const [menu, setMenu] = useState(false)
 
@@ -28,25 +28,26 @@ export default function App() {
         const prev = n.history.at(-1)
         if (!prev) return n
         show(prev)
-        return { ...n, screen: prev, history: n.history.slice(0, -1) }
+        return { ...n, screen: prev, history: n.history.slice(0, -1), direction: idOf(prev) === idOf(n.screen, prev) ? 0 : -1 }
       }
       const { screen, state } = resolve(target, n.state)
       if (!exists(screen)) return n
       show(screen)
-      return { screen, state, history: [...n.history, n.screen] }
+      if (screen === n.screen) return { ...n, state }
+      return { screen, state, ...step(n.history, n.screen, screen, (a, b) => idOf(a, n.history.at(-1)) === idOf(b, a)) }
     })
   }, [])
 
   const jump = (screen: string) => {
     show(screen)
-    setNav({ screen, state: stateOf(screen), history: [] })
+    setNav({ screen, state: stateOf(screen), history: [], direction: 0 })
     setMenu(false)
   }
 
   useEffect(() => {
     const on = () => {
       const s = fromHash()
-      setNav((n) => (s === n.screen ? n : { screen: s, state: stateOf(s), history: [] }))
+      setNav((n) => (s === n.screen ? n : { screen: s, state: stateOf(s), history: [], direction: 0 }))
     }
     addEventListener('hashchange', on)
     return () => removeEventListener('hashchange', on)
@@ -78,7 +79,7 @@ export default function App() {
                   {on && (
                     <ul>
                       {s.screens.map(([k, label]) => (
-                        <li key={k}><button className={k === nav.screen ? 'cur' : ''} onClick={() => jump(k)}>{label}</button></li>
+                        <li key={k}><button className={k === menuName(nav.screen) ? 'cur' : ''} onClick={() => jump(k)}>{label}</button></li>
                       ))}
                     </ul>
                   )}
@@ -96,7 +97,7 @@ export default function App() {
           <button className="menu-btn" aria-label="Scenarios" onClick={() => setMenu((m) => !m)}>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           </button>
-          <Phone name={nav.screen} onGo={go} />
+          <Phone name={nav.screen} from={nav.history.at(-1)} direction={nav.direction} onGo={go} />
         </main>
       </div>
       {menu && <div className="scrim" onClick={() => setMenu(false)} />}

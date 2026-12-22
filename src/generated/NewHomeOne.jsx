@@ -21,7 +21,7 @@ export function Body() {
         </div>
         <div style={{position: "absolute", left: "265px", transform: "translateX(-50%)", top: "68.5px", fontFamily: "Alexandria, sans-serif", fontSize: "11.5px", fontWeight: "400", lineHeight: "15px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>Physics</div>
       </div>
-      <div style={{position: "absolute", left: "20px", top: "258px", width: "350px", height: "104px", boxSizing: "border-box", borderRadius: "20px", background: "#26313B", border: "1px solid #3A4956"}} data-go="Player">
+      <div style={{position: "absolute", left: "20px", top: "258px", width: "350px", height: "104px", boxSizing: "border-box", borderRadius: "20px", background: "#26313B", border: "1px solid #3A4956"}} data-go="Player" data-card>
         <div style={{position: "absolute", left: "331px", transform: "translateX(-100%)", top: "14px", fontFamily: "Alexandria, sans-serif", fontSize: "13.5px", fontWeight: "400", lineHeight: "18px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>Physics · Lesson 7 of 20</div>
         <div style={{position: "absolute", left: "331px", transform: "translateX(-100%)", top: "37.5px", fontFamily: "Alexandria, sans-serif", fontSize: "18px", fontWeight: "700", lineHeight: "23px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Newton's Laws</div>
         <div style={{position: "absolute", left: "17px", top: "79px", width: "314px", height: "5px", boxSizing: "border-box", borderRadius: "3px", background: "#3A4956"}} />
@@ -32,13 +32,13 @@ export function Body() {
       </div>
       <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "377.5px", fontFamily: "Alexandria, sans-serif", fontSize: "22px", fontWeight: "700", lineHeight: "29px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Subjects</div>
       <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "409.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.8px", fontWeight: "400", lineHeight: "19px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>Grade 11 · Science</div>
-      <div aria-label="Physics, open" style={{position: "absolute", left: "201px", top: "440px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="SubjectPaidClosed">
+      <div aria-label="Physics, open" style={{position: "absolute", left: "201px", top: "440px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none", "--i": "0"}} data-go="SubjectPaidClosed" data-tile="0">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/physics.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "83.5px", transform: "translateX(-50%)", top: "121px", fontFamily: "Alexandria, sans-serif", fontSize: "17px", fontWeight: "700", lineHeight: "22px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>Physics</div>
       </div>
-      <div aria-label="Chemistry, buy" style={{position: "absolute", left: "20px", top: "440px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="BuyPlan">
+      <div aria-label="Chemistry, buy" style={{position: "absolute", left: "20px", top: "440px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none", "--i": "1"}} data-go="BuyPlan" data-tile="1">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/chemistry.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>
@@ -49,7 +49,7 @@ export function Body() {
           </svg>
         </div>
       </div>
-      <div aria-label="Math, buy" style={{position: "absolute", left: "201px", top: "621px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="BuyPlan">
+      <div aria-label="Math, buy" style={{position: "absolute", left: "201px", top: "621px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none", "--i": "2"}} data-go="BuyPlan" data-tile="2">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/math.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>
@@ -60,7 +60,7 @@ export function Body() {
           </svg>
         </div>
       </div>
-      <div aria-label="Biology, buy" style={{position: "absolute", left: "20px", top: "621px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="BuyPlan">
+      <div aria-label="Biology, buy" style={{position: "absolute", left: "20px", top: "621px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none", "--i": "3"}} data-go="BuyPlan" data-tile="3">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/biology.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>
@@ -71,7 +71,7 @@ export function Body() {
           </svg>
         </div>
       </div>
-      <div aria-label="Arabic, buy" style={{position: "absolute", left: "201px", top: "802px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="BuyPlan">
+      <div aria-label="Arabic, buy" style={{position: "absolute", left: "201px", top: "802px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none", "--i": "4"}} data-go="BuyPlan" data-tile="4">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/arabic.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>
@@ -82,7 +82,7 @@ export function Body() {
           </svg>
         </div>
       </div>
-      <div aria-label="Islam, buy" style={{position: "absolute", left: "20px", top: "802px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="BuyPlan">
+      <div aria-label="Islam, buy" style={{position: "absolute", left: "20px", top: "802px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none", "--i": "5"}} data-go="BuyPlan" data-tile="5">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/islam.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>
@@ -93,7 +93,7 @@ export function Body() {
           </svg>
         </div>
       </div>
-      <div style={{position: "absolute", left: "20px", top: "995px", width: "350px", height: "96px", boxSizing: "border-box", borderRadius: "20px", background: "#13383A", border: "1px solid #18BDBD"}} data-go="BuyPlan">
+      <div style={{position: "absolute", left: "20px", top: "995px", width: "350px", height: "96px", boxSizing: "border-box", borderRadius: "20px", background: "#13383A", border: "1px solid #18BDBD"}} data-go="BuyPlan" data-card>
         <div style={{position: "absolute", left: "331px", transform: "translateX(-100%)", top: "14.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>5 more subjects</div>
         <div style={{position: "absolute", left: "331px", transform: "translateX(-100%)", top: "46px", fontFamily: "Alexandria, sans-serif", fontSize: "20px", fontWeight: "700", lineHeight: "26px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>+10 KWD</div>
         <div style={{position: "absolute", left: "235px", transform: "translateX(-100%)", top: "52px", fontFamily: "Alexandria, sans-serif", fontSize: "14px", fontWeight: "400", lineHeight: "18px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap", textDecoration: "line-through"}}>95 KWD</div>

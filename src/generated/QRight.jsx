@@ -57,7 +57,7 @@ export function Body() {
         <div style={{position: "absolute", left: "334px", transform: "translateX(-100%)", top: "43px", fontFamily: "Alexandria, sans-serif", fontSize: "14px", fontWeight: "400", lineHeight: "18px", color: "#D3E4DC", textAlign: "right", whiteSpace: "nowrap"}}>One newton gives a mass of 1 kg</div>
         <div style={{position: "absolute", left: "334px", transform: "translateX(-100%)", top: "64px", fontFamily: "Alexandria, sans-serif", fontSize: "14px", fontWeight: "400", lineHeight: "18px", color: "#D3E4DC", textAlign: "right", whiteSpace: "nowrap"}}>an acceleration of 1 m/s².</div>
       </div>
-      <div style={{position: "absolute", left: "0px", top: "752px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="Score">
+      <div style={{position: "absolute", left: "0px", top: "752px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="Score" data-card>
         <div style={{display: "block", color: "#FFFFFF", textDecoration: "none", position: "absolute", left: "20px", top: "18px", width: "350px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#18BDBD"}} data-go="Score">
           <div style={{position: "absolute", left: "175px", transform: "translateX(-50%)", top: "15.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#1E252E", textAlign: "center", whiteSpace: "nowrap"}}>See the result</div>
         </div>

@@ -29,7 +29,7 @@ export function Body() {
         <div style={{position: "absolute", left: "333px", transform: "translateX(-100%)", top: "157.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.5px", fontWeight: "400", lineHeight: "19px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>third about how two bodies exchange it.</div>
         <div style={{position: "absolute", left: "15px", top: "191.5px", fontFamily: "Alexandria, sans-serif", fontSize: "11.8px", fontWeight: "400", lineHeight: "15px", color: "#9DADB0", textAlign: "left", whiteSpace: "nowrap"}}>20 Aug, 11:40</div>
       </div>
-      <div style={{position: "absolute", left: "0px", top: "728px", width: "390px", height: "116px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="AskNew">
+      <div style={{position: "absolute", left: "0px", top: "728px", width: "390px", height: "116px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="AskNew" data-card>
         <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "12px", fontFamily: "Alexandria, sans-serif", fontSize: "12.5px", fontWeight: "400", lineHeight: "16px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>The teacher answers within hours</div>
         <div style={{position: "absolute", left: "334px", top: "40px", width: "36px", height: "36px", boxSizing: "border-box", borderRadius: "18px", background: "#303D48"}}>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "8.5px", top: "8.5px", display: "block"}}>

@@ -37,7 +37,7 @@ export function FreeLesson({ title, lesson, onWatch }: { title: string; lesson: 
         <bdi className="text-[13.2px] leading-[17px] text-soft">{lesson}</bdi>
       </div>
       <button onClick={onWatch} className="flex h-[36px] w-[96px] flex-none items-center justify-center gap-[6px] rounded-segment bg-teal text-[13.5px] leading-[18px] font-semibold text-on-teal">
-        <bdi>Watch</bdi><Icon name="play" size={17} className="text-teal" />
+        <bdi>Watch</bdi><Icon name="play" size={17} />
       </button>
     </div>
   )
@@ -49,7 +49,7 @@ export function CourseProgress({ done, total, next }: { done: number; total: num
   return (
     <div className="flex h-[92px] flex-col rounded-card bg-teal-deep px-[16px] pt-[14px]">
       <div className="flex justify-between text-[15px] leading-[20px] font-semibold">
-        <bdi>{done} of {total} lessons done</bdi><span className="text-teal tabular-nums">{Math.round(pct)}%</span>
+        <bdi>{done} of {total} lessons done</bdi><span className="text-teal">{Math.round(pct)}%</span>
       </div>
       <div className="mt-[8px] h-[5px] rounded-[3px] bg-[#2C5457]"><div className="h-full rounded-[3px] bg-teal" style={{ width: `${pct}%` }} /></div>
       <bdi className="mt-[12.5px] text-[13.2px] leading-[17px] text-soft">{next}</bdi>

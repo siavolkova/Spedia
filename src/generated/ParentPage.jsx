@@ -56,7 +56,7 @@ export function Body() {
         <div style={{position: "absolute", left: "304px", transform: "translateX(-100%)", top: "80.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.5px", fontWeight: "400", lineHeight: "19px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>We remind you a week before it ends</div>
         <div style={{position: "absolute", left: "334px", transform: "translateX(-100%)", top: "109.5px", fontFamily: "Alexandria, sans-serif", fontSize: "13px", fontWeight: "400", lineHeight: "17px", color: "#F2C46B", textAlign: "right", whiteSpace: "nowrap"}}>The link works until tomorrow, 7:30 PM</div>
       </div>
-      <div style={{position: "absolute", left: "0px", top: "752px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="ParentDone">
+      <div style={{position: "absolute", left: "0px", top: "752px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="ParentDone" data-card>
         <div style={{display: "block", color: "#FFFFFF", textDecoration: "none", position: "absolute", left: "20px", top: "18px", width: "350px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#18BDBD"}} data-go="ParentDone">
           <div style={{position: "absolute", left: "175px", transform: "translateX(-50%)", top: "15.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#1E252E", textAlign: "center", whiteSpace: "nowrap"}}>Pay 29 KWD</div>
         </div>

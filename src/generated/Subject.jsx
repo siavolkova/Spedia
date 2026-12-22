@@ -206,7 +206,7 @@ export function Top() {
 export function Bottom() {
   return (
     <>
-      <div style={{position: "absolute", left: "0px", top: "1322px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="BuyPlan">
+      <div style={{position: "absolute", left: "0px", top: "1322px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="BuyPlan" data-card>
         <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "20px", fontFamily: "Alexandria, sans-serif", fontSize: "20px", fontWeight: "700", lineHeight: "26px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>19 KWD</div>
         <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "50px", fontFamily: "Alexandria, sans-serif", fontSize: "12.5px", fontWeight: "400", lineHeight: "16px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>Physics, full semester</div>
         <div style={{display: "block", color: "#FFFFFF", textDecoration: "none", position: "absolute", left: "20px", top: "18px", width: "170px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#18BDBD"}} data-go="BuyPlan">

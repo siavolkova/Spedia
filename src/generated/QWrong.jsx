@@ -97,7 +97,7 @@ export function Top() {
 export function Bottom() {
   return (
     <>
-      <div style={{position: "absolute", left: "0px", top: "882px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="QRight">
+      <div style={{position: "absolute", left: "0px", top: "882px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="QRight" data-card>
         <div style={{display: "block", color: "#FFFFFF", textDecoration: "none", position: "absolute", left: "20px", top: "18px", width: "350px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#18BDBD"}} data-go="QRight">
           <div style={{position: "absolute", left: "175px", transform: "translateX(-50%)", top: "15.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#1E252E", textAlign: "center", whiteSpace: "nowrap"}}>Next question</div>
         </div>

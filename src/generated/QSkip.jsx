@@ -32,7 +32,7 @@ export function Body() {
         </div>
         <div style={{position: "absolute", left: "289px", transform: "translateX(-100%)", top: "19px", fontFamily: "Alexandria, sans-serif", fontSize: "15.5px", fontWeight: "400", lineHeight: "20px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>First law of motion</div>
       </div>
-      <div style={{position: "absolute", left: "20px", top: "350px", width: "350px", height: "60px", boxSizing: "border-box", borderRadius: "16px", background: "#26313B", border: "1px solid #3A4956"}} data-go="Q">
+      <div style={{position: "absolute", left: "20px", top: "350px", width: "350px", height: "60px", boxSizing: "border-box", borderRadius: "16px", background: "#26313B", border: "1px solid #3A4956"}} data-go="Q" data-card>
         <div style={{position: "absolute", left: "303px", top: "13px", width: "32px", height: "32px", boxSizing: "border-box", borderRadius: "16px", background: "#303D48"}}>
           <div style={{position: "absolute", left: "16px", transform: "translateX(-50%)", top: "6.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.5px", fontWeight: "600", lineHeight: "19px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>B</div>
         </div>
@@ -50,7 +50,7 @@ export function Body() {
         </div>
         <div style={{position: "absolute", left: "289px", transform: "translateX(-100%)", top: "19px", fontFamily: "Alexandria, sans-serif", fontSize: "15.5px", fontWeight: "400", lineHeight: "20px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Law of gravitation</div>
       </div>
-      <div style={{position: "absolute", left: "0px", top: "752px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="QRight">
+      <div style={{position: "absolute", left: "0px", top: "752px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="QRight" data-card>
         <div style={{position: "absolute", left: "20px", top: "18px", width: "96px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#26313B", border: "1px solid #3A4956"}}>
           <div style={{position: "absolute", left: "47px", transform: "translateX(-50%)", top: "14.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>Skip</div>
         </div>

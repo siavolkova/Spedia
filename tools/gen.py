@@ -189,6 +189,14 @@ def mark(screen, name):
                 best = p
             p = p.parent
         best.attrs['data-go'] = to
+    tile = 0
+    for n in nodes:  # marks for motion: tiles rise one after another, cards give under a finger
+        if n.tag == 'a' and n.px('width') and 160 < n.px('width') < 180 and height(n) > 160:
+            n.attrs['data-tile'] = str(tile)
+            n.attrs['style'] += f'; --i: {min(tile, 5)}'
+            tile += 1
+        elif n.attrs.get('data-go') and height(n) >= 60 and is_box(n):
+            n.attrs['data-card'] = ''
     if name in BACK or name in CLOSE:
         for n in screen.kids:
             if isinstance(n, Node) and n.tag == 'svg' and 55 <= (n.px('top') or 0) <= 80 and not n.text().strip():
@@ -266,6 +274,10 @@ def split(screen):
     return h, head, top, bottom, body
 
 
+# The header, the tabs and the bottom bar of a course are components (src/screens/Course.tsx).
+# From these boards only the part under the tabs is used: everything below this line.
+TAB_CONTENT = {'Papers': 368, 'Solutions': 368, 'Quizzes': 348, 'Notes': 348}
+
 # Course pages open with every unit collapsed: SubjectClosed and SubjectPaidClosed are made from the
 # expanded screens by taking out the lesson panel of unit 1. A tap on a unit header opens or closes it.
 COLLAPSED = {'SubjectClosed': 'Subject', 'SubjectPaidClosed': 'SubjectPaid'}
@@ -329,6 +341,8 @@ def build(name):
     if name in HEADS:
         heads(screen, name)
     h, head, top, bottom, body = split(screen)
+    if name in TAB_CONTENT:
+        body = [n for n in body if (n.px('top') or 0) > TAB_CONTENT[name]]
     # tab bar: four labels at the bottom of the screen
     tb = [n for n in screen.kids if isinstance(n, Node) and (n.px('top') or 0) >= h - 100 and 'Achievements' in n.text() and 'Home' in n.text()]
     for bar in tb:

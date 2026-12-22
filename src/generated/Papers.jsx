@@ -4,29 +4,6 @@ export const meta = { height: 1004, header: 117, background: "#1E252E" }
 export function Body() {
   return (
     <>
-      <div style={{position: "absolute", left: "306px", top: "132px", width: "64px", height: "64px", boxSizing: "border-box", borderRadius: "16px", background: "#E3F2EF"}}>
-        <img src="img/physics.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "54px", height: "54px", objectFit: "contain"}} />
-      </div>
-      <div style={{position: "absolute", left: "292px", transform: "translateX(-100%)", top: "138.5px", fontFamily: "Alexandria, sans-serif", fontSize: "19px", fontWeight: "700", lineHeight: "25px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Physics Basics</div>
-      <div style={{position: "absolute", left: "292px", transform: "translateX(-100%)", top: "169px", fontFamily: "Alexandria, sans-serif", fontSize: "13.5px", fontWeight: "400", lineHeight: "18px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>Grade 11 · 20 lessons · 6 hours</div>
-      <div style={{position: "absolute", left: "20px", top: "212px", width: "350px", height: "92px", boxSizing: "border-box", borderRadius: "18px", background: "#13383A"}}>
-        <div style={{position: "absolute", left: "334px", transform: "translateX(-100%)", top: "14px", fontFamily: "Alexandria, sans-serif", fontSize: "15px", fontWeight: "600", lineHeight: "20px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>6 of 20 lessons done</div>
-        <div style={{position: "absolute", left: "16px", top: "14px", fontFamily: "Alexandria, sans-serif", fontSize: "15px", fontWeight: "600", lineHeight: "20px", color: "#18BDBD", textAlign: "left", whiteSpace: "nowrap"}}>30%</div>
-        <div style={{position: "absolute", left: "16px", top: "42px", width: "318px", height: "5px", boxSizing: "border-box", borderRadius: "3px", background: "#2C5457"}} />
-        <div style={{position: "absolute", left: "239px", top: "42px", width: "95px", height: "5px", boxSizing: "border-box", borderRadius: "3px", background: "#18BDBD"}} />
-        <div style={{position: "absolute", left: "334px", transform: "translateX(-100%)", top: "59.5px", fontFamily: "Alexandria, sans-serif", fontSize: "13.2px", fontWeight: "400", lineHeight: "17px", color: "#B9C6C8", textAlign: "right", whiteSpace: "nowrap"}}>Next: Newton's Laws, lesson 7</div>
-      </div>
-      <div style={{position: "absolute", left: "20px", top: "320px", width: "350px", height: "48px", boxSizing: "border-box", borderRadius: "16px", background: "#1B232B"}}>
-        <div style={{display: "block", color: "#FFFFFF", textDecoration: "none", position: "absolute", left: "232px", top: "4px", width: "114px", height: "40px", boxSizing: "border-box", borderRadius: "12px", background: "transparent"}} data-go="@course">
-          <div style={{position: "absolute", left: "57px", transform: "translateX(-50%)", top: "10.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.5px", fontWeight: "400", lineHeight: "19px", color: "#9DADB0", textAlign: "center", whiteSpace: "nowrap"}}>Lessons</div>
-        </div>
-        <div style={{display: "block", color: "#FFFFFF", textDecoration: "none", position: "absolute", left: "118px", top: "4px", width: "114px", height: "40px", boxSizing: "border-box", borderRadius: "12px", background: "#303D48"}} data-go="@practice">
-          <div style={{position: "absolute", left: "57px", transform: "translateX(-50%)", top: "10.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.5px", fontWeight: "600", lineHeight: "19px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>Practice</div>
-        </div>
-        <div style={{display: "block", color: "#FFFFFF", textDecoration: "none", position: "absolute", left: "4px", top: "4px", width: "114px", height: "40px", boxSizing: "border-box", borderRadius: "12px", background: "transparent"}} data-go="@materials">
-          <div style={{position: "absolute", left: "57px", transform: "translateX(-50%)", top: "10.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.5px", fontWeight: "400", lineHeight: "19px", color: "#9DADB0", textAlign: "center", whiteSpace: "nowrap"}}>Materials</div>
-        </div>
-      </div>
       <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "385px", fontFamily: "Alexandria, sans-serif", fontSize: "17px", fontWeight: "700", lineHeight: "22px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Quizzes</div>
       <div style={{position: "absolute", left: "20px", top: "416px", width: "350px", height: "204px", boxSizing: "border-box", borderRadius: "18px", background: "#26313B", border: "1px solid #3A4956"}}>
         <div style={{position: "absolute", left: "293px", top: "13px", width: "40px", height: "40px", boxSizing: "border-box", borderRadius: "12px", background: "#303D48"}}>
@@ -139,7 +116,7 @@ export function Top() {
 export function Bottom() {
   return (
     <>
-      <div style={{position: "absolute", left: "0px", top: "912px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="Player">
+      <div style={{position: "absolute", left: "0px", top: "912px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="Player" data-card>
         <div style={{display: "block", color: "#FFFFFF", textDecoration: "none", position: "absolute", left: "20px", top: "18px", width: "350px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#18BDBD"}} data-go="Player">
           <div style={{position: "absolute", left: "175px", transform: "translateX(-50%)", top: "15.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#1E252E", textAlign: "center", whiteSpace: "nowrap"}}>Continue lesson 7</div>
         </div>

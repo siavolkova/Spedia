@@ -9,7 +9,7 @@ export function Body() {
       </div>
       <div style={{position: "absolute", left: "292px", transform: "translateX(-100%)", top: "138.5px", fontFamily: "Alexandria, sans-serif", fontSize: "19px", fontWeight: "700", lineHeight: "25px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Physics Basics</div>
       <div style={{position: "absolute", left: "292px", transform: "translateX(-100%)", top: "169px", fontFamily: "Alexandria, sans-serif", fontSize: "13.5px", fontWeight: "400", lineHeight: "18px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>Grade 11 · 20 lessons · 6 hours</div>
-      <div style={{position: "absolute", left: "20px", top: "212px", width: "350px", height: "72px", boxSizing: "border-box", borderRadius: "18px", background: "#13383A", border: "1px solid #18BDBD"}} data-go="PlayerEnd">
+      <div style={{position: "absolute", left: "20px", top: "212px", width: "350px", height: "72px", boxSizing: "border-box", borderRadius: "18px", background: "#13383A", border: "1px solid #18BDBD"}} data-go="PlayerEnd" data-card>
         <div style={{position: "absolute", left: "333px", transform: "translateX(-100%)", top: "14px", fontFamily: "Alexandria, sans-serif", fontSize: "15.5px", fontWeight: "700", lineHeight: "20px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>First lesson is free</div>
         <div style={{position: "absolute", left: "333px", transform: "translateX(-100%)", top: "39.5px", fontFamily: "Alexandria, sans-serif", fontSize: "13.2px", fontWeight: "400", lineHeight: "17px", color: "#B9C6C8", textAlign: "right", whiteSpace: "nowrap"}}>Intro to Motion · 8:20</div>
         <div style={{position: "absolute", left: "15px", top: "17px", width: "96px", height: "36px", boxSizing: "border-box", borderRadius: "12px", background: "#18BDBD"}}>
@@ -195,7 +195,7 @@ export function Top() {
 export function Bottom() {
   return (
     <>
-      <div style={{position: "absolute", left: "0px", top: "1264px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="BuyPlan">
+      <div style={{position: "absolute", left: "0px", top: "1264px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="BuyPlan" data-card>
         <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "20px", fontFamily: "Alexandria, sans-serif", fontSize: "20px", fontWeight: "700", lineHeight: "26px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>19 KWD</div>
         <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "50px", fontFamily: "Alexandria, sans-serif", fontSize: "12.5px", fontWeight: "400", lineHeight: "16px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>Physics, full semester</div>
         <div style={{display: "block", color: "#FFFFFF", textDecoration: "none", position: "absolute", left: "20px", top: "18px", width: "170px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#18BDBD"}} data-go="BuyPlan">

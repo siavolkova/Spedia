@@ -19,7 +19,7 @@ export function Body() {
         <div style={{position: "absolute", left: "272px", transform: "translateX(-100%)", top: "35.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.8px", fontWeight: "400", lineHeight: "19px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>subjects on Spedia? It is 29 KWD for</div>
         <div style={{position: "absolute", left: "272px", transform: "translateX(-100%)", top: "56.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.8px", fontWeight: "400", lineHeight: "19px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>the full semester.</div>
       </div>
-      <div style={{display: "block", color: "#FFFFFF", textDecoration: "none", position: "absolute", left: "86px", top: "272px", width: "288px", height: "236px", boxSizing: "border-box", borderRadius: "18px", background: "#2A2C31", overflow: "hidden"}} data-go="ParentPage">
+      <div style={{display: "block", color: "#FFFFFF", textDecoration: "none", position: "absolute", left: "86px", top: "272px", width: "288px", height: "236px", boxSizing: "border-box", borderRadius: "18px", background: "#2A2C31", overflow: "hidden"}} data-go="ParentPage" data-card>
         <div style={{position: "absolute", left: "0px", top: "0px", width: "288px", height: "158px", boxSizing: "border-box", background: "#13383A"}}>
           <img src="img/math.webp" alt="" style={{position: "absolute", left: "18px", top: "28px", width: "84px", height: "84px", objectFit: "contain"}} />
           <img src="img/physics.webp" alt="" style={{position: "absolute", left: "102px", top: "18px", width: "84px", height: "84px", objectFit: "contain"}} />

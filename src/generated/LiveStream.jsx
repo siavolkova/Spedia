@@ -53,7 +53,7 @@ export function Body() {
         <div style={{position: "absolute", left: "280px", transform: "translateX(-100%)", top: "17px", fontFamily: "Alexandria, sans-serif", fontSize: "15px", fontWeight: "600", lineHeight: "20px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Want to come back later?</div>
         <div style={{position: "absolute", left: "280px", transform: "translateX(-100%)", top: "40.5px", fontFamily: "Alexandria, sans-serif", fontSize: "12.8px", fontWeight: "400", lineHeight: "17px", color: "#B9C6C8", textAlign: "right", whiteSpace: "nowrap"}}>The recording will be in your account</div>
       </div>
-      <div style={{position: "absolute", left: "0px", top: "752px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="@live">
+      <div style={{position: "absolute", left: "0px", top: "752px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="@live" data-card>
         <div style={{position: "absolute", left: "20px", top: "18px", width: "350px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#26313B", border: "1px solid #3A4956"}}>
           <div style={{position: "absolute", left: "174px", transform: "translateX(-50%)", top: "14.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>Leave the live</div>
         </div>

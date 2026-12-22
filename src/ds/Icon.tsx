@@ -11,6 +11,8 @@ const PATHS = {
   video: (<><rect x="3" y="5" width="13" height="14" rx="4" /><path d="M16 11l3.3-2.5c.7-.5 1.7 0 1.7.8v5.4c0 .8-1 1.3-1.7.8L16 13M7.5 12h4" /></>),
   question: (<><circle cx="12" cy="12" r="9" /><path d="M9.6 9.8a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.1.8-1.1 1.6M12 16.6h.01" /></>),
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  close: <path d="M6 6l12 12M18 6L6 18" />,
+  clock: (<><circle cx="12" cy="12" r="9" /><path d="M12 7v5.3l3.3 2" /></>),
   plus: <path d="M12 5v14M5 12h14" />,
   user: (<><circle cx="12" cy="7.5" r="4" /><path d="M7 14.5h10a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6z" /></>),
   mail: (<><rect x="3" y="5" width="18" height="14" rx="3.5" /><path d="M6.5 9l5.5 4 5.5-4" /></>),

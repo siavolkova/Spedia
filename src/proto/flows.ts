@@ -75,6 +75,27 @@ export function resolve(target: string, state: State): { screen: string; state: 
   return { screen: named[to] || to, state: s }
 }
 
+// Steps inside a screen that have no line of their own in the menu.
+const PART_OF: Record<string, string> = { QLast: 'QRight', QLastPicked: 'QRight' }
+export const menuName = (screen: string) => PART_OF[screen] || screen
+
 export function scenarioOf(screen: string) {
-  return SCENARIOS.find((s) => s.screens.some(([k]) => k === screen))
+  return SCENARIOS.find((s) => s.screens.some(([k]) => k === menuName(screen)))
+}
+
+// Screens behind the tab bar, and sheets drawn together with the screen under them. Both fade in place.
+const ROOTS = ['NewGuest', 'NewHome', 'BuyHome', 'NewHomeOne', 'NewHomeAll', 'BuyWait', 'BuyOpen', 'AchStart', 'Achievements', 'LiveFree', 'LiveFreeEmpty', 'Account']
+const SHEETS = ['QStart', 'BuyShare', 'Exit']
+export const isSheet = (screen: string) => SHEETS.includes(screen)
+
+// The next stack of screens and which way it moves: 1 forward, -1 back, 0 in place.
+// A screen that is already in the stack is a step back to it.
+export function step(stack: string[], from: string, to: string, same: (a: string, b: string) => boolean): { history: string[]; direction: 1 | -1 | 0 } {
+  if (same(from, to)) return { history: to === 'Exit' ? [...stack, from] : stack, direction: 0 }
+  const at = stack.findLastIndex((s) => same(s, to))
+  const back = at >= 0
+  const history = back ? stack.slice(0, at) : [...stack, from]
+  if (isSheet(from) || isSheet(to)) return { history, direction: isSheet(from) && !back ? 1 : 0 }
+  if (ROOTS.includes(to)) return { history: [], direction: ROOTS.includes(from) ? 0 : back ? -1 : 1 }
+  return { history, direction: back ? -1 : 1 }
 }

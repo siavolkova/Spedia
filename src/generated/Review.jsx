@@ -52,7 +52,7 @@ export function Body() {
           <div style={{position: "absolute", left: "25px", transform: "translateX(-50%)", top: "5px", fontFamily: "Alexandria, sans-serif", fontSize: "12.5px", fontWeight: "600", lineHeight: "16px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>2:45</div>
         </div>
       </div>
-      <div style={{position: "absolute", left: "0px", top: "752px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="Player">
+      <div style={{position: "absolute", left: "0px", top: "752px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="Player" data-card>
         <div style={{position: "absolute", left: "20px", top: "18px", width: "350px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#18BDBD"}}>
           <div style={{position: "absolute", left: "175px", transform: "translateX(-50%)", top: "15.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#1E252E", textAlign: "center", whiteSpace: "nowrap"}}>Next lesson</div>
         </div>

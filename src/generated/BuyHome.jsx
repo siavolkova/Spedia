@@ -15,7 +15,7 @@ export function Body() {
       </div>
       <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "343.5px", fontFamily: "Alexandria, sans-serif", fontSize: "22px", fontWeight: "700", lineHeight: "29px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Subjects</div>
       <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "375.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.8px", fontWeight: "400", lineHeight: "19px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>Grade 11 · Science</div>
-      <div aria-label="Physics, buy" style={{position: "absolute", left: "201px", top: "406px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="@course">
+      <div aria-label="Physics, buy" style={{position: "absolute", left: "201px", top: "406px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none", "--i": "0"}} data-go="@course" data-tile="0">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/physics.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>
@@ -26,7 +26,7 @@ export function Body() {
           </svg>
         </div>
       </div>
-      <div aria-label="Chemistry, buy" style={{position: "absolute", left: "20px", top: "406px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="@course">
+      <div aria-label="Chemistry, buy" style={{position: "absolute", left: "20px", top: "406px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none", "--i": "1"}} data-go="@course" data-tile="1">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/chemistry.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>
@@ -37,7 +37,7 @@ export function Body() {
           </svg>
         </div>
       </div>
-      <div aria-label="Math, buy" style={{position: "absolute", left: "201px", top: "587px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="@course">
+      <div aria-label="Math, buy" style={{position: "absolute", left: "201px", top: "587px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none", "--i": "2"}} data-go="@course" data-tile="2">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/math.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>
@@ -48,7 +48,7 @@ export function Body() {
           </svg>
         </div>
       </div>
-      <div aria-label="Biology, buy" style={{position: "absolute", left: "20px", top: "587px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="@course">
+      <div aria-label="Biology, buy" style={{position: "absolute", left: "20px", top: "587px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none", "--i": "3"}} data-go="@course" data-tile="3">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/biology.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>
@@ -59,7 +59,7 @@ export function Body() {
           </svg>
         </div>
       </div>
-      <div aria-label="Arabic, buy" style={{position: "absolute", left: "201px", top: "768px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="@course">
+      <div aria-label="Arabic, buy" style={{position: "absolute", left: "201px", top: "768px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none", "--i": "4"}} data-go="@course" data-tile="4">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/arabic.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>
@@ -70,7 +70,7 @@ export function Body() {
           </svg>
         </div>
       </div>
-      <div aria-label="Islam, buy" style={{position: "absolute", left: "20px", top: "768px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none"}} data-go="@course">
+      <div aria-label="Islam, buy" style={{position: "absolute", left: "20px", top: "768px", width: "169px", height: "169px", boxSizing: "border-box", borderRadius: "18px", background: "#131A24", border: "1px solid #334244", display: "block", color: "#FFFFFF", textDecoration: "none", "--i": "5"}} data-go="@course" data-tile="5">
         <div data-picture-slot="contain" style={{position: "absolute", left: "35.5px", top: "25px", width: "96px", height: "86px", borderRadius: "14px"}}>
           <img src="img/islam.webp" alt="" style={{position: "absolute", left: "0px", top: "0px", width: "96px", height: "86px", objectFit: "contain", filter: "drop-shadow(0 5px 5px rgba(0,0,0,0.4))"}} />
         </div>

@@ -26,7 +26,7 @@ export function Body() {
         <div style={{position: "absolute", left: "84px", transform: "translateX(-50%)", top: "38px", fontFamily: "Alexandria, sans-serif", fontSize: "12.5px", fontWeight: "400", lineHeight: "16px", color: "#9DADB0", textAlign: "center", whiteSpace: "nowrap"}}>Earned</div>
       </div>
       <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "445px", fontFamily: "Alexandria, sans-serif", fontSize: "17px", fontWeight: "700", lineHeight: "22px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Worth watching again</div>
-      <div style={{position: "absolute", left: "20px", top: "476px", width: "350px", height: "68px", boxSizing: "border-box", borderRadius: "18px", background: "#26313B", border: "1px solid #3A4956"}} data-go="Player">
+      <div style={{position: "absolute", left: "20px", top: "476px", width: "350px", height: "68px", boxSizing: "border-box", borderRadius: "18px", background: "#26313B", border: "1px solid #3A4956"}} data-go="Player" data-card>
         <div style={{position: "absolute", left: "293px", top: "13px", width: "40px", height: "40px", boxSizing: "border-box", borderRadius: "12px", background: "#303D48"}}>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#18BDBD" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "10.5px", top: "10.5px", display: "block"}}>
             <path d="M8.500 5.500v13l10-6.500z" fill="currentColor" />

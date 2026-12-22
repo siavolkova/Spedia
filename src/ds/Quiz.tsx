@@ -1,6 +1,23 @@
 import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
+import { Icon } from './Icon'
 import { Appear, DrawnMark, TIME, useCount, useMotionTokens } from './motion'
+
+// Top of a quiz: time left on the right, close on the left.
+export function QuizBar({ title, time, onClose }: { title: string; time?: string; onClose?: () => void }) {
+  return (
+    <div className="relative h-[63px] flex-none border-b border-line">
+      <bdi className="absolute inset-x-0 top-[19.5px] !text-center t-item">{title}</bdi>
+      {time && (
+        <span className="absolute right-[20px] top-[13px] flex h-[34px] w-[80px] items-center gap-[5.5px] rounded-full bg-[#3A3426] ps-[9.5px] t-caption font-semibold text-amber">
+          <Icon name="clock" size={17} /><bdi>{time}</bdi>
+        </span>
+      )}
+      <button onClick={onClose} aria-label="Close" className="absolute left-[15px] top-[9px] p-[12px]"><Icon name="close" size={18} /></button>
+    </div>
+  )
+}
 
 const R = 62
 
@@ -42,8 +59,8 @@ export function ResultSummary({ value, total, title, sub, time, points }: Summar
   return (
     <div className="flex flex-col items-center">
       <ResultRing value={value} total={total} />
-      <Appear ms={240} delay={at} y={8} className="mt-[16.5px]"><bdi className="text-[21px] leading-[27px] font-bold">{title}</bdi></Appear>
-      <Appear ms={240} delay={at + 60} y={8} className="mt-[6px]"><bdi className="t-label text-muted">{sub}</bdi></Appear>
+      <Appear ms={240} delay={at} y={8} className="mt-[16.5px]"><bdi className="block !text-center text-[21px] leading-[27px] font-bold">{title}</bdi></Appear>
+      <Appear ms={240} delay={at + 60} y={8} className="mt-[6px]"><bdi className="block !text-center t-label text-muted">{sub}</bdi></Appear>
       <div className="mt-[15.5px] flex w-full gap-[10px]">
         <Appear ms={240} delay={at + 120} y={8} className="flex flex-1"><Stat value={time} label="Time" /></Appear>
         <Appear ms={240} delay={at + 180} y={8} className="flex flex-1"><Stat value={points} label="Earned" teal /></Appear>
@@ -86,7 +103,7 @@ export function AnswerOption({ letter, text, state: next, delay = 0, onSelect, d
 }
 
 // Why the answer is right. Rises from below after the marks.
-export function AnswerNote({ right, title, children, delay = 0 }: { right: boolean; title: string; children: string; delay?: number }) {
+export function AnswerNote({ right, title, children, delay = 0 }: { right: boolean; title: string; children: ReactNode; delay?: number }) {
   return (
     <Appear y={20} ms={280} delay={delay}>
       <div role="status" className={`rounded-card px-[16px] pt-[13.5px] pb-[20px] ${right ? 'bg-green-deep text-[#D3E4DC]' : 'bg-red-deep text-[#E6DADB]'}`}>

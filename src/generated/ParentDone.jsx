@@ -35,7 +35,7 @@ export function Body() {
         <div style={{position: "absolute", left: "294px", transform: "translateX(-100%)", top: "19px", fontFamily: "Alexandria, sans-serif", fontSize: "13.6px", fontWeight: "400", lineHeight: "18px", color: "#B9C6C8", textAlign: "right", whiteSpace: "nowrap"}}>There is no auto-renewal. We will write</div>
         <div style={{position: "absolute", left: "294px", transform: "translateX(-100%)", top: "39px", fontFamily: "Alexandria, sans-serif", fontSize: "13.6px", fontWeight: "400", lineHeight: "18px", color: "#B9C6C8", textAlign: "right", whiteSpace: "nowrap"}}>to you a week before the access ends.</div>
       </div>
-      <div style={{position: "absolute", left: "0px", top: "752px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="BuyOpen|paid">
+      <div style={{position: "absolute", left: "0px", top: "752px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="BuyOpen|paid" data-card>
         <div style={{position: "absolute", left: "20px", top: "18px", width: "350px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#26313B", border: "1px solid #3A4956"}}>
           <div style={{position: "absolute", left: "174px", transform: "translateX(-50%)", top: "14.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>Get the receipt</div>
         </div>

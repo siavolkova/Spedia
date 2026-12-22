@@ -94,7 +94,7 @@ export function Body() {
           </svg>
         </div>
         <div style={{position: "absolute", left: "69px", transform: "translateX(-50%)", top: "182px", fontFamily: "Alexandria, sans-serif", fontSize: "12px", fontWeight: "400", lineHeight: "16px", color: "#E5E5EA", textAlign: "center", whiteSpace: "nowrap"}}>More</div>
-        <div style={{position: "absolute", left: "20px", top: "218px", width: "350px", height: "104px", boxSizing: "border-box", borderRadius: "14px", background: "#3A3A3F"}} data-go="BuyWait|waiting">
+        <div style={{position: "absolute", left: "20px", top: "218px", width: "350px", height: "104px", boxSizing: "border-box", borderRadius: "14px", background: "#3A3A3F"}} data-go="BuyWait|waiting" data-card>
           <div style={{position: "absolute", left: "332px", transform: "translateX(-100%)", top: "16px", fontFamily: "Alexandria, sans-serif", fontSize: "15px", fontWeight: "400", lineHeight: "20px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Copy link</div>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FFFFFF" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style={{position: "absolute", left: "16px", top: "16px", display: "block"}}>
             <rect x="8.500" y="8.500" width="12" height="12" rx="3" />

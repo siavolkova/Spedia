@@ -51,7 +51,7 @@ export function Body() {
         <div style={{position: "absolute", left: "17px", top: "33px", width: "24px", height: "24px", boxSizing: "border-box", borderRadius: "12px", border: "2px solid #52686A"}} />
       </div>
       <div style={{position: "absolute", left: "195px", transform: "translateX(-50%)", top: "715.5px", fontFamily: "Alexandria, sans-serif", fontSize: "13px", fontWeight: "400", lineHeight: "17px", color: "#9DADB0", textAlign: "center", whiteSpace: "nowrap"}}>The link works for 24 hours</div>
-      <div style={{position: "absolute", left: "0px", top: "752px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="BuyShare">
+      <div style={{position: "absolute", left: "0px", top: "752px", width: "390px", height: "92px", boxSizing: "border-box", background: "#1E252E", borderTop: "1px solid #3A4956"}} data-go="BuyShare" data-card>
         <div style={{display: "block", color: "#FFFFFF", textDecoration: "none", position: "absolute", left: "20px", top: "18px", width: "350px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#18BDBD"}} data-go="BuyShare">
           <div style={{position: "absolute", left: "175px", transform: "translateX(-50%)", top: "15.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#1E252E", textAlign: "center", whiteSpace: "nowrap"}}>Send the link</div>
         </div>
