@@ -71,7 +71,7 @@ function Answers({ list, pick, right, title, note }: { list: string[]; pick: num
   const wrong = pick !== right
   const state = (i: number): AnswerState => (stage === 0 ? 'idle' : stage === 1 ? (i === pick ? 'selected' : 'idle') : i === right ? 'right' : i === pick ? 'wrong' : 'idle')
   return (
-    <div className="flex min-h-[290px] flex-col gap-[10px]">
+    <div className="flex h-[322px] flex-col gap-[10px]">
       {list.map((t, i) => <AnswerOption key={t} letter={'ABC'[i]} text={t} state={state(i)} delay={wrong && i === right && stage === 2 ? m.time.shake : 0} disabled />)}
       {stage === 2 && <AnswerNote right={!wrong} title={title} delay={wrong ? m.time.shake + 180 : m.time.shake}>{note}</AnswerNote>}
     </div>
