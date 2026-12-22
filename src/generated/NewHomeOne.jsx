@@ -15,8 +15,8 @@ export function Body() {
         </div>
         <div style={{position: "absolute", left: "335px", transform: "translateX(-50%)", top: "68.5px", fontFamily: "Alexandria, sans-serif", fontSize: "11.5px", fontWeight: "600", lineHeight: "15px", color: "#FF8A6E", textAlign: "center", whiteSpace: "nowrap"}} data-go="LiveStream">Live now</div>
         <div style={{position: "absolute", left: "234px", top: "0px", width: "62px", height: "62px", boxSizing: "border-box", borderRadius: "31px", border: "2px solid #18BDBD"}}>
-          <div style={{position: "absolute", left: "4px", top: "4px", width: "50px", height: "50px", boxSizing: "border-box", borderRadius: "25px", background: "#E3F2EF"}}>
-            <img src="img/physics.webp" alt="" style={{position: "absolute", left: "6px", top: "6px", width: "38px", height: "38px", objectFit: "contain"}} />
+          <div style={{position: "absolute", left: "4px", top: "4px", width: "50px", height: "50px", boxSizing: "border-box", borderRadius: "25px", background: "#131A24"}}>
+            <img src="img/physics.webp" alt="" style={{position: "absolute", left: "6px", top: "6px", width: "38px", height: "38px", objectFit: "contain", filter: "drop-shadow(0 2px 2px rgba(0,0,0,0.4))"}} />
           </div>
         </div>
         <div style={{position: "absolute", left: "265px", transform: "translateX(-50%)", top: "68.5px", fontFamily: "Alexandria, sans-serif", fontSize: "11.5px", fontWeight: "400", lineHeight: "15px", color: "#FFFFFF", textAlign: "center", whiteSpace: "nowrap"}}>Physics</div>

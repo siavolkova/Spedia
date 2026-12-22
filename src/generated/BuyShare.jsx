@@ -63,8 +63,8 @@ export function Body() {
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         </div>
-        <div style={{position: "absolute", left: "318px", top: "24px", width: "52px", height: "52px", boxSizing: "border-box", borderRadius: "12px", background: "#E3F2EF"}}>
-          <img src="img/physics.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "42px", height: "42px", objectFit: "contain"}} />
+        <div style={{position: "absolute", left: "318px", top: "24px", width: "52px", height: "52px", boxSizing: "border-box", borderRadius: "12px", background: "#131A24", boxShadow: "inset 0 0 0 1px #334244"}}>
+          <img src="img/physics.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "42px", height: "42px", objectFit: "contain", filter: "drop-shadow(0 2px 2px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "306px", transform: "translateX(-100%)", top: "30px", fontFamily: "Alexandria, sans-serif", fontSize: "15px", fontWeight: "600", lineHeight: "20px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Science bundle, 29 KWD</div>
         <div style={{position: "absolute", left: "306px", transform: "translateX(-100%)", top: "53.5px", fontFamily: "Alexandria, sans-serif", fontSize: "12.8px", fontWeight: "400", lineHeight: "17px", color: "#A9A9AF", textAlign: "right", whiteSpace: "nowrap"}}>Spedia · payment link for Sara</div>

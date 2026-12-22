@@ -14,8 +14,8 @@ export function Body() {
           <circle cx="12" cy="12" r="3" />
         </svg>
         <div style={{position: "absolute", left: "38px", top: "17.5px", fontFamily: "Alexandria, sans-serif", fontSize: "13px", fontWeight: "400", lineHeight: "17px", color: "#B9C6C8", textAlign: "left", whiteSpace: "nowrap"}}>1,240 watching</div>
-        <div style={{position: "absolute", left: "280px", top: "52px", width: "52px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#E3F2EF"}}>
-          <img src="img/chemistry.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "42px", height: "42px", objectFit: "contain"}} />
+        <div style={{position: "absolute", left: "280px", top: "52px", width: "52px", height: "52px", boxSizing: "border-box", borderRadius: "14px", background: "#131A24", boxShadow: "inset 0 0 0 1px #334244"}}>
+          <img src="img/chemistry.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "42px", height: "42px", objectFit: "contain", filter: "drop-shadow(0 2px 2px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "266px", transform: "translateX(-100%)", top: "55.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16.2px", fontWeight: "700", lineHeight: "21px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Intro to Organic Chemistry</div>
         <div style={{position: "absolute", left: "266px", transform: "translateX(-100%)", top: "81.5px", fontFamily: "Alexandria, sans-serif", fontSize: "13.3px", fontWeight: "400", lineHeight: "17px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>Ms. Sara Al-Hamad · free</div>
@@ -65,8 +65,8 @@ export function Body() {
       </div>
       <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "652.5px", fontFamily: "Alexandria, sans-serif", fontSize: "18px", fontWeight: "700", lineHeight: "23px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Today</div>
       <div style={{position: "absolute", left: "20px", top: "686px", width: "350px", height: "152px", boxSizing: "border-box", borderRadius: "18px", background: "#26313B", border: "1px solid #3A4956"}}>
-        <div style={{position: "absolute", left: "285px", top: "13px", width: "48px", height: "48px", boxSizing: "border-box", borderRadius: "14px", background: "#E3F2EF"}}>
-          <img src="img/physics.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "38px", height: "38px", objectFit: "contain"}} />
+        <div style={{position: "absolute", left: "285px", top: "13px", width: "48px", height: "48px", boxSizing: "border-box", borderRadius: "14px", background: "#131A24", boxShadow: "inset 0 0 0 1px #334244"}}>
+          <img src="img/physics.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "38px", height: "38px", objectFit: "contain", filter: "drop-shadow(0 2px 2px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "271px", transform: "translateX(-100%)", top: "16px", fontFamily: "Alexandria, sans-serif", fontSize: "15px", fontWeight: "600", lineHeight: "20px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Newton's Laws review</div>
         <div style={{position: "absolute", left: "271px", transform: "translateX(-100%)", top: "40.5px", fontFamily: "Alexandria, sans-serif", fontSize: "12.8px", fontWeight: "400", lineHeight: "17px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>Mr. Khaled Al-Mutairi · 6:00 PM</div>
@@ -76,8 +76,8 @@ export function Body() {
           </svg>
         </div>
         <div style={{position: "absolute", left: "15px", top: "75px", width: "318px", height: "1px", boxSizing: "border-box", background: "#3A4956"}} />
-        <div style={{position: "absolute", left: "285px", top: "89px", width: "48px", height: "48px", boxSizing: "border-box", borderRadius: "14px", background: "#E3F2EF"}}>
-          <img src="img/arabic.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "38px", height: "38px", objectFit: "contain"}} />
+        <div style={{position: "absolute", left: "285px", top: "89px", width: "48px", height: "48px", boxSizing: "border-box", borderRadius: "14px", background: "#131A24", boxShadow: "inset 0 0 0 1px #334244"}}>
+          <img src="img/arabic.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "38px", height: "38px", objectFit: "contain", filter: "drop-shadow(0 2px 2px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "271px", transform: "translateX(-100%)", top: "92px", fontFamily: "Alexandria, sans-serif", fontSize: "15px", fontWeight: "600", lineHeight: "20px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Rhetoric: metaphor</div>
         <div style={{position: "absolute", left: "271px", transform: "translateX(-100%)", top: "116.5px", fontFamily: "Alexandria, sans-serif", fontSize: "12.8px", fontWeight: "400", lineHeight: "17px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>Ms. Mona Al-Ali · 8:00 PM</div>
@@ -89,8 +89,8 @@ export function Body() {
       </div>
       <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "860.5px", fontFamily: "Alexandria, sans-serif", fontSize: "18px", fontWeight: "700", lineHeight: "23px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Tomorrow</div>
       <div style={{position: "absolute", left: "20px", top: "894px", width: "350px", height: "76px", boxSizing: "border-box", borderRadius: "18px", background: "#26313B", border: "1px solid #3A4956"}}>
-        <div style={{position: "absolute", left: "285px", top: "13px", width: "48px", height: "48px", boxSizing: "border-box", borderRadius: "14px", background: "#E3F2EF"}}>
-          <img src="img/math.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "38px", height: "38px", objectFit: "contain"}} />
+        <div style={{position: "absolute", left: "285px", top: "13px", width: "48px", height: "48px", boxSizing: "border-box", borderRadius: "14px", background: "#131A24", boxShadow: "inset 0 0 0 1px #334244"}}>
+          <img src="img/math.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "38px", height: "38px", objectFit: "contain", filter: "drop-shadow(0 2px 2px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "271px", transform: "translateX(-100%)", top: "16px", fontFamily: "Alexandria, sans-serif", fontSize: "15px", fontWeight: "600", lineHeight: "20px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Quadratic equations</div>
         <div style={{position: "absolute", left: "271px", transform: "translateX(-100%)", top: "40.5px", fontFamily: "Alexandria, sans-serif", fontSize: "12.8px", fontWeight: "400", lineHeight: "17px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>Mr. Ahmad Salem · 5:00 PM</div>

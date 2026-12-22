@@ -19,7 +19,7 @@ export function CourseBar({ semester, onBack }: { semester: string; onBack?: () 
 export function CourseHero({ image, title, meta }: { image: string; title: string; meta: string }) {
   return (
     <div className="flex items-center gap-[14px]">
-      <span className="grid size-[64px] flex-none place-items-center rounded-field bg-[#E3F2EF]"><img src={image} alt="" className="size-[54px] object-contain" /></span>
+      <span className="grid size-[64px] flex-none place-items-center rounded-field bg-tile shadow-[inset_0_0_0_1px_var(--color-tile-line)]"><img src={image} alt="" className="size-[54px] object-contain drop-shadow-[0_2px_2px_rgba(0,0,0,0.4)]" /></span>
       <div className="flex flex-col gap-[5.5px]">
         <h1 className="m-0 text-[19px] leading-[25px] font-bold"><bdi>{title}</bdi></h1>
         <bdi className="t-caption text-muted">{meta}</bdi>

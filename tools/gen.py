@@ -279,8 +279,6 @@ def split(screen):
 # Player also exports Head: its title and the video above the tabs.
 TAB_CONTENT = {'Papers': 368, 'Solutions': 368, 'Quizzes': 348, 'Notes': 348, 'Player': 404}
 
-# Wording that differs from the canvas.
-TEXT = {'NewGuest': {'Sign in': 'Sign up'}}
 # Drawn on the canvas, shown by a component: the payment notice slides over the screen (src/ds/Notice.tsx).
 DROP = {'BuyOpen': 'Payment received'}
 
@@ -345,9 +343,6 @@ def build(name):
         collapse(screen)
     if name in DROP:
         screen.kids = [n for n in screen.kids if not (isinstance(n, Node) and DROP[name] in n.text())]
-    for n in screen.walk():
-        if n.own_text() in TEXT.get(name, {}):
-            n.kids = [TEXT[name][n.own_text()]]
     mark(screen, name)
     if name in HEADS:
         heads(screen, name)

@@ -11,8 +11,8 @@ export function Body() {
       <div style={{position: "absolute", left: "0px", top: "116px", width: "390px", height: "1px", boxSizing: "border-box", background: "#3A4956"}} />
       <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "135px", fontFamily: "Alexandria, sans-serif", fontSize: "17px", fontWeight: "700", lineHeight: "22px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Coming up</div>
       <div style={{position: "absolute", left: "20px", top: "168px", width: "350px", height: "232px", boxSizing: "border-box", borderRadius: "20px", background: "#26313B", border: "1px solid #18BDBD"}}>
-        <div style={{position: "absolute", left: "285px", top: "15px", width: "48px", height: "48px", boxSizing: "border-box", borderRadius: "14px", background: "#E3F2EF"}}>
-          <img src="img/physics.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "38px", height: "38px", objectFit: "contain"}} />
+        <div style={{position: "absolute", left: "285px", top: "15px", width: "48px", height: "48px", boxSizing: "border-box", borderRadius: "14px", background: "#131A24", boxShadow: "inset 0 0 0 1px #334244"}}>
+          <img src="img/physics.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "38px", height: "38px", objectFit: "contain", filter: "drop-shadow(0 2px 2px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "271px", transform: "translateX(-100%)", top: "18.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Physics</div>
         <div style={{position: "absolute", left: "271px", transform: "translateX(-100%)", top: "43.5px", fontFamily: "Alexandria, sans-serif", fontSize: "13px", fontWeight: "400", lineHeight: "17px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>Mr. Khaled Al-Mutairi</div>
@@ -28,8 +28,8 @@ export function Body() {
         <div style={{position: "absolute", left: "174px", transform: "translateX(-50%)", top: "190px", fontFamily: "Alexandria, sans-serif", fontSize: "14.2px", fontWeight: "600", lineHeight: "18px", color: "#18BDBD", textAlign: "center", whiteSpace: "nowrap"}}>Send the link to my parent</div>
       </div>
       <div style={{position: "absolute", left: "20px", top: "412px", width: "350px", height: "112px", boxSizing: "border-box", borderRadius: "20px", background: "#26313B", border: "1px solid #3A4956"}}>
-        <div style={{position: "absolute", left: "285px", top: "15px", width: "48px", height: "48px", boxSizing: "border-box", borderRadius: "14px", background: "#E3F2EF"}}>
-          <img src="img/math.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "38px", height: "38px", objectFit: "contain"}} />
+        <div style={{position: "absolute", left: "285px", top: "15px", width: "48px", height: "48px", boxSizing: "border-box", borderRadius: "14px", background: "#131A24", boxShadow: "inset 0 0 0 1px #334244"}}>
+          <img src="img/math.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "38px", height: "38px", objectFit: "contain", filter: "drop-shadow(0 2px 2px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "271px", transform: "translateX(-100%)", top: "18.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Math</div>
         <div style={{position: "absolute", left: "271px", transform: "translateX(-100%)", top: "43.5px", fontFamily: "Alexandria, sans-serif", fontSize: "13px", fontWeight: "400", lineHeight: "17px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>Wednesday, 23 December, 5:00 PM</div>
@@ -37,8 +37,8 @@ export function Body() {
       </div>
       <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "551px", fontFamily: "Alexandria, sans-serif", fontSize: "17px", fontWeight: "700", lineHeight: "22px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Past</div>
       <div style={{position: "absolute", left: "20px", top: "584px", width: "350px", height: "80px", boxSizing: "border-box", borderRadius: "20px", background: "#26313B", border: "1px solid #3A4956"}} data-go="LiveRequest" data-card>
-        <div style={{position: "absolute", left: "285px", top: "15px", width: "48px", height: "48px", boxSizing: "border-box", borderRadius: "14px", background: "#E3F2EF"}}>
-          <img src="img/chemistry.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "38px", height: "38px", objectFit: "contain"}} />
+        <div style={{position: "absolute", left: "285px", top: "15px", width: "48px", height: "48px", boxSizing: "border-box", borderRadius: "14px", background: "#131A24", boxShadow: "inset 0 0 0 1px #334244"}}>
+          <img src="img/chemistry.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "38px", height: "38px", objectFit: "contain", filter: "drop-shadow(0 2px 2px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "271px", transform: "translateX(-100%)", top: "18.5px", fontFamily: "Alexandria, sans-serif", fontSize: "16px", fontWeight: "700", lineHeight: "21px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Chemistry</div>
         <div style={{position: "absolute", left: "271px", transform: "translateX(-100%)", top: "43.5px", fontFamily: "Alexandria, sans-serif", fontSize: "13px", fontWeight: "400", lineHeight: "17px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>14 December, 60 min</div>

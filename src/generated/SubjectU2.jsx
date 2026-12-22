@@ -4,8 +4,8 @@ export const meta = { height: 1356, header: 117, background: "#1E252E" }
 export function Body() {
   return (
     <>
-      <div style={{position: "absolute", left: "306px", top: "132px", width: "64px", height: "64px", boxSizing: "border-box", borderRadius: "16px", background: "#E3F2EF"}}>
-        <img src="img/physics.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "54px", height: "54px", objectFit: "contain"}} />
+      <div style={{position: "absolute", left: "306px", top: "132px", width: "64px", height: "64px", boxSizing: "border-box", borderRadius: "16px", background: "#131A24", boxShadow: "inset 0 0 0 1px #334244"}}>
+        <img src="img/physics.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "54px", height: "54px", objectFit: "contain", filter: "drop-shadow(0 2px 2px rgba(0,0,0,0.4))"}} />
       </div>
       <div style={{position: "absolute", left: "292px", transform: "translateX(-100%)", top: "138.5px", fontFamily: "Alexandria, sans-serif", fontSize: "19px", fontWeight: "700", lineHeight: "25px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Physics Basics</div>
       <div style={{position: "absolute", left: "292px", transform: "translateX(-100%)", top: "169px", fontFamily: "Alexandria, sans-serif", fontSize: "13.5px", fontWeight: "400", lineHeight: "18px", color: "#9DADB0", textAlign: "right", whiteSpace: "nowrap"}}>Grade 11 · 20 lessons · 6 hours</div>

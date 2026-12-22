@@ -32,8 +32,8 @@ export function Body() {
       <div style={{position: "absolute", left: "20px", top: "290px", width: "350px", height: "196px", boxSizing: "border-box", borderRadius: "20px", background: "#13383A", border: "1px solid #18BDBD"}}>
         <div style={{position: "absolute", left: "329px", transform: "translateX(-100%)", top: "16.5px", fontFamily: "Alexandria, sans-serif", fontSize: "19px", fontWeight: "700", lineHeight: "25px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Your first badge is close</div>
         <div style={{position: "absolute", left: "329px", transform: "translateX(-100%)", top: "48px", fontFamily: "Alexandria, sans-serif", fontSize: "14px", fontWeight: "400", lineHeight: "18px", color: "#B9C6C8", textAlign: "right", whiteSpace: "nowrap"}}>Watch one lesson to get it</div>
-        <div style={{position: "absolute", left: "285px", top: "81px", width: "44px", height: "44px", boxSizing: "border-box", borderRadius: "12px", background: "#E3F2EF"}}>
-          <img src="img/physics.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "34px", height: "34px", objectFit: "contain"}} />
+        <div style={{position: "absolute", left: "285px", top: "81px", width: "44px", height: "44px", boxSizing: "border-box", borderRadius: "12px", background: "#131A24", boxShadow: "inset 0 0 0 1px #334244"}}>
+          <img src="img/physics.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "34px", height: "34px", objectFit: "contain", filter: "drop-shadow(0 2px 2px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "271px", transform: "translateX(-100%)", top: "82px", fontFamily: "Alexandria, sans-serif", fontSize: "15px", fontWeight: "600", lineHeight: "20px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Intro to Motion</div>
         <div style={{position: "absolute", left: "271px", transform: "translateX(-100%)", top: "105.5px", fontFamily: "Alexandria, sans-serif", fontSize: "12.8px", fontWeight: "400", lineHeight: "17px", color: "#B9C6C8", textAlign: "right", whiteSpace: "nowrap"}}>Physics · 8:20</div>

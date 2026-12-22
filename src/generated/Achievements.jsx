@@ -94,24 +94,24 @@ export function Body() {
       </div>
       <div style={{position: "absolute", left: "370px", transform: "translateX(-100%)", top: "543px", fontFamily: "Alexandria, sans-serif", fontSize: "17px", fontWeight: "700", lineHeight: "22px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Progress by subject</div>
       <div style={{position: "absolute", left: "20px", top: "576px", width: "350px", height: "264px", boxSizing: "border-box", borderRadius: "18px", background: "#26313B", border: "1px solid #3A4956"}}>
-        <div style={{position: "absolute", left: "289px", top: "13px", width: "44px", height: "44px", boxSizing: "border-box", borderRadius: "12px", background: "#E3F2EF"}}>
-          <img src="img/physics.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "34px", height: "34px", objectFit: "contain"}} />
+        <div style={{position: "absolute", left: "289px", top: "13px", width: "44px", height: "44px", boxSizing: "border-box", borderRadius: "12px", background: "#131A24", boxShadow: "inset 0 0 0 1px #334244"}}>
+          <img src="img/physics.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "34px", height: "34px", objectFit: "contain", filter: "drop-shadow(0 2px 2px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "275px", transform: "translateX(-100%)", top: "14.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.8px", fontWeight: "600", lineHeight: "19px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Physics</div>
         <div style={{position: "absolute", left: "15px", top: "16px", fontFamily: "Alexandria, sans-serif", fontSize: "12.6px", fontWeight: "400", lineHeight: "16px", color: "#9DADB0", textAlign: "left", whiteSpace: "nowrap"}}>6 of 20 lessons</div>
         <div style={{position: "absolute", left: "15px", top: "45px", width: "260px", height: "5px", boxSizing: "border-box", borderRadius: "3px", background: "#3A4956"}} />
         <div style={{position: "absolute", left: "197px", top: "45px", width: "78px", height: "5px", boxSizing: "border-box", borderRadius: "3px", background: "#18BDBD"}} />
         <div style={{position: "absolute", left: "15px", top: "71px", width: "318px", height: "1px", boxSizing: "border-box", background: "#3A4956"}} />
-        <div style={{position: "absolute", left: "289px", top: "85px", width: "44px", height: "44px", boxSizing: "border-box", borderRadius: "12px", background: "#E3F2EF"}}>
-          <img src="img/math.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "34px", height: "34px", objectFit: "contain"}} />
+        <div style={{position: "absolute", left: "289px", top: "85px", width: "44px", height: "44px", boxSizing: "border-box", borderRadius: "12px", background: "#131A24", boxShadow: "inset 0 0 0 1px #334244"}}>
+          <img src="img/math.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "34px", height: "34px", objectFit: "contain", filter: "drop-shadow(0 2px 2px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "275px", transform: "translateX(-100%)", top: "86.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.8px", fontWeight: "600", lineHeight: "19px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Math</div>
         <div style={{position: "absolute", left: "15px", top: "88px", fontFamily: "Alexandria, sans-serif", fontSize: "12.6px", fontWeight: "400", lineHeight: "16px", color: "#9DADB0", textAlign: "left", whiteSpace: "nowrap"}}>9 of 22 lessons</div>
         <div style={{position: "absolute", left: "15px", top: "117px", width: "260px", height: "5px", boxSizing: "border-box", borderRadius: "3px", background: "#3A4956"}} />
         <div style={{position: "absolute", left: "168.6px", top: "117px", width: "106.4px", height: "5px", boxSizing: "border-box", borderRadius: "3px", background: "#18BDBD"}} />
         <div style={{position: "absolute", left: "15px", top: "143px", width: "318px", height: "1px", boxSizing: "border-box", background: "#3A4956"}} />
-        <div style={{position: "absolute", left: "289px", top: "157px", width: "44px", height: "44px", boxSizing: "border-box", borderRadius: "12px", background: "#E3F2EF"}}>
-          <img src="img/chemistry.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "34px", height: "34px", objectFit: "contain"}} />
+        <div style={{position: "absolute", left: "289px", top: "157px", width: "44px", height: "44px", boxSizing: "border-box", borderRadius: "12px", background: "#131A24", boxShadow: "inset 0 0 0 1px #334244"}}>
+          <img src="img/chemistry.webp" alt="" style={{position: "absolute", left: "5px", top: "5px", width: "34px", height: "34px", objectFit: "contain", filter: "drop-shadow(0 2px 2px rgba(0,0,0,0.4))"}} />
         </div>
         <div style={{position: "absolute", left: "275px", transform: "translateX(-100%)", top: "158.5px", fontFamily: "Alexandria, sans-serif", fontSize: "14.8px", fontWeight: "600", lineHeight: "19px", color: "#FFFFFF", textAlign: "right", whiteSpace: "nowrap"}}>Chemistry</div>
         <div style={{position: "absolute", left: "15px", top: "160px", fontFamily: "Alexandria, sans-serif", fontSize: "12.6px", fontWeight: "400", lineHeight: "16px", color: "#9DADB0", textAlign: "left", whiteSpace: "nowrap"}}>3 of 18 lessons</div>
